@@ -1,68 +1,113 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cashvera — practical tools for cash and treasury work</title>
-<meta name="description" content="Cashvera is collecting real problems from finance teams to decide which practical digital tools to build.">
-<style>
-:root{--bg:#f2f5f2;--ink:#14211f;--mute:#4d5f5b;--line:#c9d5d0;--accent:#0f5c55;--onaccent:#fff;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1816;--ink:#e6efec;--mute:#9db1ab;--line:#26403b;--accent:#5fc3b5;--onaccent:#08211d;--card:#13221f}}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashvera - أدوات خزينة وتدفق نقدي بالعربية</title>
+<meta name="description" content="Cashvera: ملفات عمل عربية وإنجليزية لتوقع التدفق النقدي، ومركز سيولة متعدد العملات، ومطابقة الحسابات البنكية.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo="><style>
+:root{--navy:#0F2A44;--teal:#0E7C7B;--gold:#C9A227;--sand:#F2E8DC;--grey:#5A6B7B;--ink:#1F2D3A;--line:#DDE4E9}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-main{max-width:40rem;margin:0 auto;padding:0 1.25rem}
-header{padding:2.5rem 0 1rem;border-bottom:2px solid var(--ink)}
-.brand{font:700 1.3rem Georgia,"Times New Roman",serif;letter-spacing:.02em}
-h1{font:700 clamp(1.9rem,7vw,2.8rem)/1.15 Georgia,"Times New Roman",serif;margin:2rem 0 1rem}
-h2{font:700 1.3rem Georgia,"Times New Roman",serif;margin:0 0 .5rem}
-p{margin:0 0 1rem}
-section{padding:1.5rem 0;border-bottom:1px solid var(--line)}
-.lede{font-size:1.1rem;color:var(--mute)}
-.btn{display:inline-block;background:var(--accent);color:var(--onaccent);padding:.9rem 1.4rem;border-radius:6px;font-weight:600;text-decoration:none;margin:.5rem 0 1rem}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-ul{padding-left:1.2rem;margin:0 0 1rem}
-li{margin-bottom:.4rem}
-.note{background:var(--card);border-left:4px solid var(--accent);padding:.8rem 1rem;margin:0 0 1rem}
-footer{padding:1.5rem 0 2.5rem;color:var(--mute);font-size:.9rem}
-a{color:var(--accent)}
-</style>
-</head>
-<body>
-<main>
-<header><span class="brand">Cashvera</span></header>
+body{margin:0;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;color:var(--ink);background:#fff;line-height:1.75}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--navy)}
+.brand img{width:40px;height:40px}
+.brand span{font-family:"Noto Sans",sans-serif;font-size:22px;direction:ltr}
+nav a{color:var(--navy);margin-inline-start:22px;font-size:15px}
+nav a:hover{color:var(--teal)}
+.hero{background:linear-gradient(180deg,#F7F4EF,#fff);padding:64px 0 48px}
+.hero h1{font-size:44px;line-height:1.25;margin:0 0 16px;color:var(--navy)}
+.hero p{font-size:20px;color:var(--grey);max-width:640px;margin:0 0 28px}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:14px 26px;border-radius:12px;font-size:17px;font-weight:600}
+.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.btn.gold{background:var(--gold);color:#3a2c00}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:36px 0}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.cardhead{background:var(--sand);height:118px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.cardhead img{width:44px;height:44px}
+.cnum{font-size:22px;font-weight:700;color:var(--teal)}
+.card .body{padding:20px}
+.card h3{margin:0 0 8px;font-size:20px;color:var(--navy)}
+.card p{margin:0 0 14px;color:var(--grey);font-size:15px}
+.price{font-weight:700;color:var(--navy);font-size:18px}
+.price small{color:var(--grey);font-weight:400;font-size:14px}
+section{padding:48px 0}
+h2{font-size:30px;color:var(--navy);margin:0 0 18px}
+.lead{font-size:18px;color:var(--grey);max-width:720px}
+ul.checks{list-style:none;padding:0;margin:0}
+ul.checks li{padding:10px 0 10px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+ul.checks li:before{content:"✓";color:var(--teal);font-weight:700}
+.table{width:100%;border-collapse:collapse;margin-top:18px}
+.table th,.table td{border:1px solid var(--line);padding:12px;text-align:right;font-size:15px}
+.table th{background:var(--sand);color:var(--navy)}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.faq summary{font-weight:600;cursor:pointer;color:var(--navy)}
+.note{background:var(--sand);border-radius:12px;padding:16px 18px;color:#4a3b22;font-size:15px}
+footer{background:var(--navy);color:#cfd8e0;padding:36px 0;margin-top:40px}
+footer a{color:#fff}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.testbanner{background:#FFF3CD;color:#7a5b00;padding:10px;text-align:center;font-weight:600;font-size:15px}
+form{max-width:560px}
+label{display:block;font-weight:600;margin:14px 0 6px;color:var(--navy)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.order{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+.receipt{border:1px solid var(--line);border-radius:14px;padding:20px;background:#FAFCFC}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.order{grid-template-columns:1fr}.hero h1{font-size:32px}nav{display:flex;flex-wrap:wrap;gap:10px;font-size:13px}.nav{flex-wrap:wrap;height:auto;padding:8px 0;gap:6px}}
+.sticky{position:fixed;inset-inline:0;bottom:0;background:#0F2A44;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;z-index:40}
+.sticky a{background:#0E7C7B;color:#fff;padding:10px 18px;border-radius:10px;font-weight:600}
+@media(min-width:901px){.sticky{display:none}}
+body{padding-bottom:0}</style></head><body><header><div class="wrap nav"><a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt="Cashvera"><span>Cashvera</span></a>
+<nav><a href="#products">المنتجات</a><a href="#pricing">الأسعار</a><a href="#faq">الأسئلة</a><a href="#contact">تواصل</a></nav></div></header><div id="top"></div><div class="hero"><div class="wrap">
+  <h1>سيولتك واضحة قبل أن تحتاج إليها</h1>
+  <p>ملفات عمل عربية جاهزة لمسؤول الخزينة والمدير المالي: توقع التدفق النقدي، ومركز سيولة متعدد العملات، ومطابقة بنكية تفهم الفرق بدل أن تخفيه.</p>
+  <a class="btn" href="#products">شاهد المنتجات</a>
+  <a class="btn ghost" href="#contact">جرّب النموذج المجاني</a>
+</div></div>
 
-<h1>Practical tools for cash and treasury work, built from real problems.</h1>
-<p class="lede">Cashvera is an early-stage project. We are asking finance and operations people what slows them down, then building only what is clearly needed.</p>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeplSEKsTGaYmW38X_n387_8IZPP4VP8uXkic0qOX0EGxqrDg/viewform">Tell Us What You Need</a>
-
-<section>
-<h2>Where we are today</h2>
-<div class="note"><strong>No products are for sale yet.</strong> We are in a research phase. Nothing described here is available to buy.</div>
-<p>Our starting focus is spreadsheet and reporting tools for cash, treasury and reconciliation tasks, such as Excel and Power BI templates. What we build first depends on what you tell us.</p>
-</section>
-
-<section>
-<h2>What we want to learn</h2>
-<ul>
-<li>Which recurring task costs you the most time?</li>
-<li>What do you use now, and where does it fall short?</li>
-<li>What would a useful fix look like for you?</li>
-</ul>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeplSEKsTGaYmW38X_n387_8IZPP4VP8uXkic0qOX0EGxqrDg/viewform">Share your problem (2 minutes)</a>
-</section>
-
-<section>
-<h2>Contact</h2>
-<p><a href="mailto:cashvera.templates@gmail.com">cashvera.templates@gmail.com</a></p>
-</section>
-
-<section>
-<h2>Privacy</h2>
-<p>The form asks for your contact details, the tool you are interested in, and the problem you want solved. We use your answers only to understand needs, decide what to build, and possibly email you about your request. We do not sell your information. To have your response removed, email us at the address above.</p>
-</section>
-
-<footer>© Cashvera. An independent early-stage project.</footer>
-</main>
-</body>
-</html>
+<div id="products"></div><section><div class="wrap">
+  <h2>المشكلة التي نعمل عليها</h2>
+  <p class="lead">معظم فرق المالية تدير السيولة في ملف إكسل بُني منذ سنوات: معادلات مكسورة، وأرقام لا يعرف أحد من عدّلها، وقرار يُتخذ بعد أن يصبح متأخرًا. نحن نبني أدوات صغيرة ومحكمة تحل هذا الجزء فقط، بالعربية وبدون اشتراك شهري.</p>
+  <div class="grid">
+    <div class="card"><div class="cardhead"><span class="cnum">01</span><img src="logo.svg" alt=""></div><div class="body">
+      <h3>توقع التدفق النقدي - 12 شهرًا</h3><p>اعرف الشهر الذي ينزل فيه رصيدك تحت الحد الآمن قبل أن يصل.</p>
+      <div class="price">مجاني <small>مقابل بريدك</small></div></div></div>
+    <div class="card"><div class="cardhead"><span class="cnum">02</span><img src="logo.svg" alt=""></div><div class="body">
+      <h3>مركز السيولة متعدد العملات</h3><p>كل حساباتك وعملاتك في صورة أسبوعية واحدة لمدة 13 أسبوعًا.</p>
+      <div class="price">1,900 ج.م <small>ترخيص مستخدم</small></div></div></div>
+    <div class="card"><div class="cardhead"><span class="cnum">03</span><img src="logo.svg" alt=""></div><div class="body">
+      <h3>مطابقة الحساب البنكي</h3><p>فرق مفسَّر أو غير مفسَّر: تعرف الفرق قبل أن يسألك المراجع.</p>
+      <div class="price">1,400 ج.م <small>ترخيص مستخدم</small></div></div></div>
+  </div>
+</div></section><section style="background:#F7F4EF"><div class="wrap">
+  <h2>لماذا هذه الملفات مختلفة</h2>
+  <ul class="checks">
+    <li>معادلات محمية وورقة إدخال واحدة: لا أحد يكسر الحسابات بالخطأ.</li>
+    <li>كل ملف يشرح ما يفعله وما لا يفعله، بلا وعود زائدة.</li>
+    <li>واجهة عربية من اليمين إلى اليسار، وأرقام تُقرأ بسرعة.</li>
+    <li>تعمل على إكسل دون ماكرو أو إضافات أو اشتراك.</li>
+    <li>تحديثات مجانية للمشتري، وسياسة استرداد مكتوبة.</li>
+  </ul>
+</div></section><section style="background:#F7F4EF"><div class="wrap"><h2>اقرأ قبل أن تشتري</h2><ul class="checks"><li><a href="article_cashflow_forecast.html">كيف تبني توقع تدفق نقدي في 20 دقيقة</a></li><li><a href="article_bank_reconciliation.html">مذكرة تسوية البنك خطوة بخطوة</a></li></ul></div></section><div id="pricing"></div><section><div class="wrap">
+<h1 style="font-size:34px;color:#0F2A44;margin:0 0 8px">الأسعار</h1>
+<p class="lead">أسعار واضحة، بلا خصومات وهمية. الدفع بالجنيه عبر إنستاباي.</p>
+<table class="table">
+<tr><th>المنتج</th><th>السعر</th><th>لمن</th></tr>
+<tr><td>توقع التدفق النقدي 12 شهرًا</td><td>مجاني</td><td>أي مسؤول مالية يريد تجربة الأسلوب</td></tr>
+<tr><td>مركز السيولة متعدد العملات</td><td>1,900 ج.م</td><td>خزينة شركة أو مدير مالي</td></tr>
+<tr><td>مطابقة الحساب البنكي</td><td>1,400 ج.م</td><td>محاسب أو مسؤول خزينة</td></tr>
+<tr><td>حزمة المنتجين معًا</td><td>2,700 ج.م</td><td>شركة تحتاج الاثنين</td></tr>
+<tr><td>ترخيص فريق (حتى 3 مستخدمين)</td><td>3,500 ج.م</td><td>شركة أكبر من مستخدم واحد</td></tr>
+</table>
+<div class="note" style="margin-top:22px">الأسعار لا تشمل ضريبة القيمة المضافة؛ تُضاف عند التسجيل. الترخيص لمستخدم واحد: شخص واحد في منشأة واحدة على أي عدد من أجهزته. سياسة الاسترداد: استرداد كامل خلال 14 يومًا إذا كان الملف معطوبًا أو مختلفًا عن الوصف. لا استرداد بعد تعديل الملف من المشتري. التحديثات مجانية للمشتري الأصلي.</div>
+</div></section><div id="faq"></div><section><div class="wrap faq">
+<h1 style="font-size:34px;color:#0F2A44;margin:0 0 8px">الأسئلة الشائعة</h1>
+<details><summary>هل أحتاج إكسل مدفوع؟</summary><p>لا. الملفات تعمل على إكسل 2016 أو أحدث، وعلى LibreOffice. لا تحتاج ماكرو أو إضافات.</p></details>
+<details><summary>هل تعمل على Google Sheets؟</summary><p>الملفات مبنية لإكسل. عند رفعها إلى Google Sheets قد تختلف بعض التنسيقات، وننصح باستخدام إكسل للحصول على النتيجة نفسها.</p></details>
+<details><summary>كيف أستلم الملف بعد الدفع؟</summary><p>بعد تأكيد التحويل عبر إنستاباي، يصلك رابط تنزيل خاص على بريدك خلال يوم عمل واحد. الرابط خاص بك ولا يُشارك.</p></details>
+<details><summary>هل الملف يحسب الضرائب أو يقرأ كشف البنك تلقائيًا؟</summary><p>لا. هذه أدوات تخطيط سيولة ومطابقة، وليست نظام محاسبة، ولا تتصل بالبنك. تُدخل الأرقام يدويًا.</p></details>
+<details><summary>هل يمكن تعديل الملف لمشروعي؟</summary><p>يمكنك فتح الحماية وتعديل المعادلات بنفسك. التعديل الجاهز لمشروعك ليس ضمن الدعم، ونستطيع إخبارك إن كان طلبك يحتاج نسخة مخصصة.</p></details>
+<details><summary>ماذا لو لم يناسبني الملف؟</summary><p>استرداد كامل خلال 14 يومًا إذا كان الملف معطوبًا أو مختلفًا عن الوصف المنشور.</p></details>
+<details><summary>من يقف وراء Cashvera؟</summary><p>فريق Cashvera: أشخاص يعملون في الخزينة والمالية، ويبنون أدوات يستخدمونها بأنفسهم.</p></details>
+</div></section><div id="contact"></div><section><div class="wrap"><h2>تواصل والشراء</h2>
+<p class="lead">الدفع عبر إنستاباي، ويُرسل رابط تنزيل خاص بعد تأكيد التحويل خلال يوم عمل. اكتب إلى <strong>cashvera.templates@gmail.com</strong> واذكر المنتج واسم الشركة.</p>
+<div class="note">هذه الواجهة العامة الأولى: صفحة واحدة تجمع المنتجات والأسعار والأسئلة. الموقع الكامل (صفحات منتجات منفصلة ومقالات ونسخة إنجليزية كاملة) جاهز ويُنشر على النطاق الكامل لاحقًا. لا اشتراك شهري ولا دفع من هذه الصفحة.</div></div></section><footer><div class="wrap"><div><strong>فريق Cashvera</strong><br><span style="font-size:14px">أدوات خزينة وتدفق نقدي بالعربية والإنجليزية</span></div><div style="font-size:14px">cashvera.templates@gmail.com</div></div></footer>
+<div class="sticky"><span>النموذج المجاني مقابل بريدك</span><a href="#contact">اطلبه</a></div></body></html>
