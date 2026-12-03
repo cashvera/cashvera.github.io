@@ -1,0 +1,423 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashvera</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=">
+<style>
+:root{--navy:#0F2A44;--teal:#0E7C7B;--gold:#C9A227;--sand:#F2E8DC;--grey:#5A6B7B;--ink:#1F2D3A;--line:#DDE4E9}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;color:var(--ink);background:#fff;line-height:1.75}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--navy)}
+.brand img{width:40px;height:40px}
+.brand span{font-family:"Noto Sans",sans-serif;font-size:22px;direction:ltr}
+nav a{color:var(--navy);margin-inline-start:22px;font-size:15px}
+nav a:hover{color:var(--teal)}
+.hero{background:linear-gradient(180deg,#F7F4EF,#fff);padding:64px 0 48px}
+.hero h1{font-size:44px;line-height:1.25;margin:0 0 16px;color:var(--navy)}
+.hero p{font-size:20px;color:var(--grey);max-width:640px;margin:0 0 28px}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:14px 26px;border-radius:12px;font-size:17px;font-weight:600}
+.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.btn.gold{background:var(--gold);color:#3a2c00}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:36px 0}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.cardhead{background:var(--sand);height:118px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.cardhead img{width:44px;height:44px}
+.cnum{font-size:22px;font-weight:700;color:var(--teal)}
+.card .body{padding:20px}
+.card h3{margin:0 0 8px;font-size:20px;color:var(--navy)}
+.card p{margin:0 0 14px;color:var(--grey);font-size:15px}
+.price{font-weight:700;color:var(--navy);font-size:18px}
+.price small{color:var(--grey);font-weight:400;font-size:14px}
+section{padding:48px 0}
+h2{font-size:30px;color:var(--navy);margin:0 0 18px}
+.lead{font-size:18px;color:var(--grey);max-width:720px}
+ul.checks{list-style:none;padding:0;margin:0}
+ul.checks li{padding:10px 0 10px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+ul.checks li:before{content:"✓";color:var(--teal);font-weight:700}
+.table{width:100%;border-collapse:collapse;margin-top:18px}
+.table th,.table td{border:1px solid var(--line);padding:12px;text-align:right;font-size:15px}
+.table th{background:var(--sand);color:var(--navy)}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.faq summary{font-weight:600;cursor:pointer;color:var(--navy)}
+.note{background:var(--sand);border-radius:12px;padding:16px 18px;color:#4a3b22;font-size:15px}
+footer{background:var(--navy);color:#cfd8e0;padding:36px 0;margin-top:40px}
+footer a{color:#fff}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.testbanner{background:#FFF3CD;color:#7a5b00;padding:10px;text-align:center;font-weight:600;font-size:15px}
+form{max-width:560px}
+label{display:block;font-weight:600;margin:14px 0 6px;color:var(--navy)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.order{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+.receipt{border:1px solid var(--line);border-radius:14px;padding:20px;background:#FAFCFC}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.order{grid-template-columns:1fr}.hero h1{font-size:32px}nav{display:flex;flex-wrap:wrap;gap:10px;font-size:13px}.nav{flex-wrap:wrap;height:auto;padding:8px 0;gap:6px}}
+
+.route{display:none}.route.active{display:block}
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="#/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt="Cashvera"><span>Cashvera</span></a>
+<nav><a href="#/">Home</a><a href="#/products">Products</a><a href="#/pricing">Pricing</a><a href="#/faq">FAQ</a><a href="#/about">About</a><a href="#/contact">Contact</a><a href="index.html" style="font-weight:600">العربية</a></nav></div></header>
+<section class="route" data-route="">
+
+
+<div class="hero"><div class="wrap">
+  <h1>Your cash position, clear before you need it</h1>
+  <p>Ready-to-use workbooks for the treasurer and the finance manager: a 12-month cash flow forecast, a multi-currency cash position, and a bank reconciliation that explains the difference instead of hiding it.</p>
+  <a class="btn" href="#/products">See the products</a>
+  <a class="btn ghost" href="#/order?p=cashflow">Try the free template</a>
+</div></div>
+
+<section><div class="wrap">
+  <h2>The problem we work on</h2>
+  <p class="lead">Most finance teams run cash in a spreadsheet built years ago: broken formulas, numbers nobody can trace, and a decision made after it is already late. We build small, tight tools that solve only that part, in Arabic and English, with no monthly subscription.</p>
+  <div class="grid">
+    <div class="card"><div class="cardhead"><span class="cnum">01</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt=""></div><div class="body">
+      <h3>12-Month Cash Flow Forecast</h3><p>Know the month your balance drops below your safety minimum before it happens.</p>
+      <div class="price">Free <small>for your email</small></div></div></div>
+    <div class="card"><div class="cardhead"><span class="cnum">02</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt=""></div><div class="body">
+      <h3>Multi-Currency Cash Position</h3><p>Every account and currency in one weekly view, 13 weeks ahead.</p>
+      <div class="price">EGP 1,900 <small>single-user licence</small></div></div></div>
+    <div class="card"><div class="cardhead"><span class="cnum">03</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt=""></div><div class="body">
+      <h3>Bank Account Reconciliation</h3><p>Explained or unexplained: you know the difference before the auditor asks.</p>
+      <div class="price">EGP 1,400 <small>single-user licence</small></div></div></div>
+  </div>
+</div></section>
+
+<section style="background:#F7F4EF"><div class="wrap">
+  <h2>Why these files are different</h2>
+  <ul class="checks">
+    <li>Protected formulas and one input sheet: nobody breaks the maths by accident.</li>
+    <li>Every file states what it does and what it does not do, on the page and inside the file.</li>
+    <li>Arabic and English editions, right-to-left and left-to-right, numbers that read fast.</li>
+    <li>Runs in Excel with no macros, add-ins or subscription.</li>
+    <li>Free updates for buyers, and a written refund policy.</li>
+  </ul>
+</div></section>
+
+<section style="background:#F7F4EF"><div class="wrap"><h2>اقرأ قبل أن تشتري</h2><ul class="checks"><li><a href="#/article_cashflow_forecast">A 12-month cash forecast in 20 minutes</a></li></ul></div></section>
+</section>
+<section class="route" data-route="products">
+
+
+<section><div class="wrap">
+<h1 style="font-size:34px;color:#0F2A44;margin:0 0 8px">Products</h1>
+<p class="lead">Three files only. Each one solves one problem, and each is tested before delivery.</p>
+<div class="grid">
+  <div class="card"><div class="cardhead"><span class="cnum">01</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt=""></div><div class="body">
+    <h3>12-Month Cash Flow Forecast</h3>
+    <p>Seven sheets: settings, monthly inputs, summary, scenario, instructions. It calculates net flow and closing balance for every month and warns you in the month the balance falls below your minimum.</p>
+    <div class="price">Free</div>
+    <p style="margin-top:12px"><a class="btn" href="#/order?p=cashflow">Get it</a></p></div></div>
+  <div class="card"><div class="cardhead"><span class="cnum">02</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt=""></div><div class="body">
+    <h3>Multi-Currency Cash Position</h3>
+    <p>Up to 10 accounts in different currencies, 13 weeks, converted into one reporting currency. It shows the account that fell below its minimum even when the total looks high.</p>
+    <div class="price">EGP 1,900</div>
+    <p style="margin-top:12px"><a class="btn" href="#/order?p=position">Order</a></p></div></div>
+  <div class="card"><div class="cardhead"><span class="cnum">03</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt=""></div><div class="body">
+    <h3>Bank Account Reconciliation</h3>
+    <p>It reads your statement items and your book items, marks each one matched or unmatched on both sides, and tells you whether the difference is fully explained.</p>
+    <div class="price">EGP 1,400</div>
+    <p style="margin-top:12px"><a class="btn" href="#/order?p=recon">Order</a></p></div></div>
+</div>
+<div class="note">All prices in Egyptian pounds. Delivery is a private download link after the transfer is confirmed. No monthly subscription, no automatic renewal.</div>
+</div></section>
+
+</section>
+<section class="route" data-route="pricing">
+
+
+<section><div class="wrap">
+<h1 style="font-size:34px;color:#0F2A44;margin:0 0 8px">Pricing</h1>
+<p class="lead">Clear prices, no fake discounts. Payment in Egyptian pounds by Instapay.</p>
+<table class="table">
+<tr><th>Product</th><th>Price</th><th>For</th></tr>
+<tr><td>12-Month Cash Flow Forecast</td><td>Free</td><td>Any finance person who wants to try the method</td></tr>
+<tr><td>Multi-Currency Cash Position</td><td>EGP 1,900</td><td>Company treasury or finance manager</td></tr>
+<tr><td>Bank Account Reconciliation</td><td>EGP 1,400</td><td>Accountant or treasury officer</td></tr>
+<tr><td>Both products together</td><td>EGP 2,700</td><td>A company that needs both</td></tr>
+<tr><td>Team licence (up to 3 users)</td><td>EGP 3,500</td><td>A company with more than one user</td></tr>
+</table>
+<div class="note" style="margin-top:22px">Prices exclude VAT, added once registered. The licence is for one user: one person in one business, on any number of their own devices. Refund policy: full refund within 14 days if the file is faulty or does not match its description. No refund after the buyer edits the file. Free updates for the original buyer.</div>
+</div></section>
+
+</section>
+<section class="route" data-route="faq">
+
+
+<section><div class="wrap faq">
+<h1 style="font-size:34px;color:#0F2A44;margin:0 0 8px">FAQ</h1>
+<details><summary>Do I need a paid copy of Excel?</summary><p>No. The files run in Excel 2016 or later and in LibreOffice. No macros or add-ins are needed.</p></details>
+<details><summary>Do they work in Google Sheets?</summary><p>The files are built for Excel. Some formatting may shift when you upload them to Google Sheets, and we recommend Excel for the exact result.</p></details>
+<details><summary>How do I get the file after paying?</summary><p>Once the Instapay transfer is confirmed, a private download link reaches your email within one working day. The link is yours and is not shared.</p></details>
+<details><summary>Does the file calculate tax or read the bank statement automatically?</summary><p>No. These are cash planning and reconciliation tools, not an accounting system, and they do not connect to your bank. You enter the numbers yourself.</p></details>
+<details><summary>Can the file be customised for my project?</summary><p>You can unprotect the sheet and edit the formulas yourself. Customising it for your project is not covered by support, and we can tell you whether your case needs a custom build.</p></details>
+<details><summary>What if the file does not suit me?</summary><p>Full refund within 14 days if the file is faulty or does not match the published description.</p></details>
+<details><summary>Who is behind Cashvera?</summary><p>The Cashvera team: people who work in treasury and finance and build tools they use themselves.</p></details>
+</div></section>
+
+</section>
+<section class="route" data-route="about">
+
+
+<section><div class="wrap">
+<h1 style="font-size:34px;color:#0F2A44;margin:0 0 8px">About</h1>
+<p class="lead">The Cashvera team builds treasury and cash flow workbooks in Arabic and English, for finance people who work in more than one currency and need numbers they can trust.</p>
+<p class="lead">We started from a problem we know closely: cash spreadsheets built years ago, nobody knows how they work, and decisions made too late. We build the alternative: small, clear files that are protected against mistakes.</p>
+<h2 style="margin-top:34px">Our principles</h2>
+<ul class="checks">
+  <li>We say what the file does and what it does not do, on the product page and inside the file.</li>
+  <li>We do not sell huge bundles. Three tight products beat a hundred broken files.</li>
+  <li>We never use customer data in any showcase, and we do not share it.</li>
+  <li>No promises about sales numbers or results. We show the work and the tests.</li>
+</ul>
+</div></section>
+
+</section>
+<section class="route" data-route="contact">
+
+
+<section><div class="wrap">
+<h1 style="font-size:34px;color:#0F2A44;margin:0 0 8px">Contact</h1>
+<p class="lead">A question before buying, or a problem with a file? Write to us and we will reply.</p>
+<div class="note" style="margin-top:18px">Email: <strong>cashvera.templates@gmail.com</strong><br>Usual reply time: one working day.</div>
+<form onsubmit="return false" style="margin-top:24px">
+  <label for="name">Name</label><input id="name" required>
+  <label for="email">Email</label><input id="email" type="email" required>
+  <label for="msg">Your message</label><textarea id="msg" rows="5" required></textarea>
+  <p style="margin-top:16px"><button class="btn" type="submit">Send</button></p>
+  <p style="font-size:14px;color:#5A6B7B">The form is not connected yet. Until it is, use the email above.</p>
+</form>
+</div></section>
+
+</section>
+<section class="route" data-route="delivery">
+
+
+<div class="testbanner">Demo delivery page - the files here are DEMO copies, not the full edition.</div>
+<section><div class="wrap">
+<h2>Your order is confirmed</h2>
+<p class="lead">Thank you. Check the order details below, then download the files. Keep the order reference for any follow-up.</p>
+<div class="order" style="margin-top:26px">
+  <div>
+    <div class="dl"><div><strong>Cash Flow Forecast workbook</strong><div style="color:var(--grey);font-size:14px">Cashvera_CashFlow_Forecast_v1.xlsx</div></div><a class="btn" href="mailto:cashvera.templates@gmail.com?subject=Demo%20workbook%20request" download>Download</a></div>
+    <div class="dl"><div><strong>Multi-Currency Cash Position</strong><div style="color:var(--grey);font-size:14px">Cashvera_MultiCurrency_Position_v1.xlsx</div></div><a class="btn" href="mailto:cashvera.templates@gmail.com?subject=Demo%20workbook%20request" download>Download</a></div>
+    <div class="dl"><div><strong>Bank Account Reconciliation</strong><div style="color:var(--grey);font-size:14px">Cashvera_Bank_Reconciliation_v1.xlsx</div></div><a class="btn" href="mailto:cashvera.templates@gmail.com?subject=Demo%20workbook%20request" download>Download</a></div>
+    <div class="note">Files are xlsx and run in Excel 2016 or later, Google Sheets and LibreOffice. You receive both the Arabic and the English edition of every file you bought.</div>
+  </div>
+  <div class="receipt">
+    <div style="color:var(--grey);font-size:14px">Order reference</div>
+    <div style="font-weight:700;font-size:20px;color:var(--navy);direction:ltr;text-align:left">CV-20261203-DEMO1</div>
+    <hr style="border:none;border-top:1px dashed var(--line);margin:16px 0">
+    <div>Product: <strong>Complete bundle (3 files)</strong></div>
+    <div>Amount: <strong>EGP 2,700</strong> after LAUNCH10</div>
+    <div>Payment: Instapay</div>
+    <div>Email: test@example.com</div>
+    <hr style="border:none;border-top:1px dashed var(--line);margin:16px 0">
+    <div style="font-size:14px;color:var(--grey)">Quick start: open the Instructions sheet in each file, then type your numbers in the white and yellow cells only.</div>
+  </div>
+</div>
+
+<h2 style="margin-top:40px">If you need help</h2>
+<ul class="checks">
+  <li>Email cashvera.templates@gmail.com with your order reference; we reply within one working day.</li>
+  <li>If a file will not open or does not match its description: full refund within 14 days of purchase.</li>
+  <li>Updates are free for the original buyer and sent on request.</li>
+</ul>
+<div style="margin-top:22px"><a class="btn ghost" href="#/faq">FAQ</a></div>
+</div></section>
+
+</section>
+<section class="route" data-route="order">
+
+
+<div class="testbanner">Test mode: no amount is charged and no real order is stored.</div>
+<section><div class="wrap">
+<h1 style="font-size:32px;color:#0F2A44;margin:0 0 8px">Checkout (test)</h1>
+<p class="lead">This page tests the full purchase journey: product choice, data validation, total calculation, and an order reference with a demo delivery.</p>
+<div class="order">
+  <form id="orderForm">
+    <label for="product">Product</label>
+    <select id="product">
+      <option value="cashflow" data-price="0">12-Month Cash Flow Forecast - free</option>
+      <option value="position" data-price="1900">Multi-Currency Cash Position - EGP 1,900</option>
+      <option value="recon" data-price="1400">Bank Account Reconciliation - EGP 1,400</option>
+      <option value="bundle" data-price="2700">Both products - EGP 2,700</option>
+      <option value="team" data-price="3500">Team licence, 3 users - EGP 3,500</option>
+    </select>
+    <label for="cname">Company name</label><input id="cname" required>
+    <label for="pname">Your name</label><input id="pname" required>
+    <label for="pemail">Email</label><input id="pemail" type="email" required>
+    <label for="phone">Mobile number</label><input id="phone" inputmode="tel" required>
+    <label for="promo">Discount code (optional)</label><input id="promo">
+    <p style="font-size:14px;color:#5A6B7B;margin-top:14px">By completing the order you agree to immediate delivery of the digital file and acknowledge that the 14-day right of withdrawal does not apply once download has started. Faulty files, or files that differ from the description, remain refundable within 14 days.</p>
+    <p style="margin-top:18px"><button class="btn" type="submit">Create order</button></p>
+  </form>
+  <div class="receipt" id="receipt">
+    <h3 style="margin-top:0;color:#0F2A44">Order summary</h3>
+    <p>No order yet. Fill in the details and press Create order.</p>
+  </div>
+</div>
+</div></section>
+<script>
+const PRICES={cashflow:0,position:1900,recon:1400,bundle:2700,team:3500};
+const NAMES={cashflow:"12-Month Cash Flow Forecast",position:"Multi-Currency Cash Position",recon:"Bank Account Reconciliation",bundle:"Both products",team:"Team licence (3 users)"};
+const PROMO={LAUNCH10:10};
+const params=new URLSearchParams(location.search);
+if(params.get("p")&&PRICES[params.get("p")]!==undefined){document.getElementById("product").value=params.get("p");}
+document.getElementById("orderForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const p=document.getElementById("product").value;
+  const email=document.getElementById("pemail").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const errs=[];
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) errs.push("The email address is not valid");
+  if(!/^[0-9+\s-]{8,20}$/.test(phone)) errs.push("The mobile number is not valid");
+  if(document.getElementById("cname").value.trim().length<2) errs.push("The company name is too short");
+  const base=PRICES[p]; const code=document.getElementById("promo").value.trim().toUpperCase();
+  const disc=PROMO[code]?Math.round(base*PROMO[code]/100):0;
+  const total=base-disc;
+  const ref="CV-"+Date.now().toString(36).toUpperCase().slice(-6);
+  const box=document.getElementById("receipt");
+  if(errs.length){box.innerHTML='<h3 style="margin-top:0;color:#B00020">Check the details</h3><ul>'+errs.map(x=>"<li>"+x+"</li>").join("")+"</ul>";return;}
+  const rows=[["Order reference",ref],["Product",NAMES[p]],["Base price",base.toLocaleString("en-US")+" EGP"],
+    ["Discount",disc?disc.toLocaleString("en-US")+" EGP":"None"],["Total",total.toLocaleString("en-US")+" EGP"],
+    ["Email",email],["Payment method","Instapay (test)"],["Delivery","Private download link (test)"]];
+  box.innerHTML='<h3 style="margin-top:0;color:#0F2A44">Order created (test)</h3><table class="table">'+
+    rows.map(r=>"<tr><th>"+r[0]+"</th><td>"+r[1]+"</td></tr>").join("")+"</table>"+
+    '<p style="margin-top:14px;font-size:14px;color:#5A6B7B">No order was stored and no amount was charged. In the live version the order is recorded and a payment link is sent.</p>'+
+    '<p><a class="btn" href="#/products">Back to products</a></p>';
+});
+if(location.hash==="#selftest"){document.getElementById("product").value="bundle";document.getElementById("cname").value="Test Company";document.getElementById("pname").value="Test User";document.getElementById("pemail").value="test@example.com";document.getElementById("phone").value="01000000000";document.getElementById("promo").value="LAUNCH10";document.getElementById("orderForm").dispatchEvent(new Event("submit"));}
+</script>
+
+</section>
+<section class="route" data-route="article_cashflow_forecast">
+
+<section><div class="wrap" style="max-width:760px">
+<article>
+<h1 style="font-size:32px;color:#0F2A44;margin:0 0 8px">A 12-month cash forecast in 20 minutes</h1>
+<p style="color:#5A6B7B">Cashvera team · 3 December 2026</p>
+<p class="lead">Most finance teams do not need a new system. They need one clear answer: can we carry the next commitment? A forecast is not a prediction, it is the arithmetic of what happens if things go as you expect.</p>
+<h2>1. Start from actual cash, not book profit</h2>
+<p>The opening balance is what sits in the bank and the till on day one. Book profit does not pay salaries.</p>
+<h2>2. Time collections by receipt, not invoice</h2>
+<p>An invoice issued in March may be collected in April. Estimate each month by when cash arrives, with a realistic delay rate from your own history.</p>
+<h2>3. Fixed payments first</h2>
+<p>Salaries, rent, instalments, taxes, suppliers. These do not wait. Enter them at real amounts and dates.</p>
+<h2>4. Subtract, then read the lowest balance</h2>
+<p>Net flow per month, closing balance, and the minimum you will not go below. The month that drops under the minimum needs a decision now, not at month end.</p>
+<h2>5. Run one scenario</h2>
+<p>What if 20% of collections slip? If the balance stays above the minimum you are fine; if not, you know before you sign.</p>
+<div class="note" style="margin-top:24px">This is what the free Cashvera forecast does, in Arabic and English, with protected formulas and a scenario sheet. <a href="#/order?p=cashflow">Get it for your email</a>.</div>
+</article>
+</div></section>
+</section>
+<section class="route" data-route="landing_cashflow">
+
+
+<div class="hero"><div class="wrap">
+  <div style="color:var(--teal);font-weight:700;font-size:15px">Product 1</div>
+  <h1>12-Month Cash Flow Forecast</h1>
+  <p>Know the month your balance drops before it arrives</p>
+  <a class="btn" href="#/order?p=cashflow">Get it free</a>
+  <a class="btn ghost" href="#/pricing">Pricing</a>
+</div></div>
+<section><div class="wrap">
+  <h2>What the file does</h2><p class="lead">One Excel file, seven sheets, a single input sheet and protected formula cells. It calculates net flow and closing balance for every month and warns you in the month the balance falls below the safety minimum you set.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div><h2 style="font-size:22px">What is inside</h2><ul class="checks"><li>Seven sheets: Start Here, Settings, Inputs, Summary, Scenario, Instructions, Changelog</li><li>Twelve months on one page with yearly totals</li><li>Scenario for collection delays and expense increases</li><li>An Under limit flag per month and in the summary</li><li>Arabic and English editions, empty and filled demo</li></ul></div>
+    <div><h2 style="font-size:22px">Who it is for</h2><ul class="checks"><li>A treasurer who wants a clearer cash picture before the monthly meeting</li><li>A finance manager in an SME with no treasury system</li><li>An accountant who wants a planning tool, not an accounting system</li></ul></div>
+  </div>
+  <div class="note" style="margin-top:22px">The forecast is free. The two paid files (position and reconciliation) are optional.</div>
+  <div class="receipt" style="margin-top:22px;max-width:420px">
+    <div style="color:var(--grey);font-size:14px">Price</div>
+    <div style="font-size:26px;font-weight:700;color:var(--navy)">Free for your email</div>
+    <div style="margin-top:10px;font-size:14px;color:var(--grey)">One payment, no subscription. Private download link after the transfer is confirmed.</div>
+    <p style="margin-top:14px"><a class="btn" href="#/order?p=cashflow">Get it</a></p>
+  </div>
+</div></section>
+<style>
+.sticky{position:fixed;inset-inline:0;bottom:0;background:#0F2A44;color:#fff;padding:12px 16px;display:flex;
+justify-content:space-between;align-items:center;gap:12px;font-size:15px;z-index:40}
+.sticky a{background:#0E7C7B;color:#fff;padding:10px 18px;border-radius:10px;font-weight:600}
+@media(min-width:901px){.sticky{display:none}}
+</style>
+<div class="sticky"><span>Free forecast for your email</span><a href="#/order?p=cashflow">Get it</a></div>
+</section>
+<section class="route" data-route="landing_position">
+
+
+<div class="hero"><div class="wrap">
+  <div style="color:var(--teal);font-weight:700;font-size:15px">Product 2</div>
+  <h1>Multi-Currency Cash Position - 13 weeks</h1>
+  <p>Every account and currency in one weekly view</p>
+  <a class="btn" href="#/order?p=position">Order now</a>
+  <a class="btn ghost" href="#/pricing">Pricing</a>
+</div></div>
+<section><div class="wrap">
+  <h2>What the file does</h2><p class="lead">Up to ten accounts in different currencies, thirteen weeks, converted into one reporting currency. It shows the account that fell below its minimum even when the total looks high.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div><h2 style="font-size:22px">What is inside</h2><ul class="checks"><li>Up to 10 accounts: name, currency, rate, minimum, opening balance</li><li>13 weeks with weekly total and weekly change</li><li>How many accounts sit below their minimum each week</li><li>Overall minimum and the lowest week</li><li>Arabic and English editions</li></ul></div>
+    <div><h2 style="font-size:22px">Who it is for</h2><ul class="checks"><li>A treasury team working in more than one currency</li><li>A finance manager consolidating several bank balances weekly</li><li>A company preparing a treasury committee pack</li></ul></div>
+  </div>
+  <div class="note" style="margin-top:22px">Rates are manual and entered by you; the file does not connect to banks or fetch rates.</div>
+  <div class="receipt" style="margin-top:22px;max-width:420px">
+    <div style="color:var(--grey);font-size:14px">Price</div>
+    <div style="font-size:26px;font-weight:700;color:var(--navy)">EGP 1,900</div>
+    <div style="margin-top:10px;font-size:14px;color:var(--grey)">One payment, no subscription. Private download link after the transfer is confirmed.</div>
+    <p style="margin-top:14px"><a class="btn" href="#/order?p=position">Order</a></p>
+  </div>
+</div></section>
+<style>
+.sticky{position:fixed;inset-inline:0;bottom:0;background:#0F2A44;color:#fff;padding:12px 16px;display:flex;
+justify-content:space-between;align-items:center;gap:12px;font-size:15px;z-index:40}
+.sticky a{background:#0E7C7B;color:#fff;padding:10px 18px;border-radius:10px;font-weight:600}
+@media(min-width:901px){.sticky{display:none}}
+</style>
+<div class="sticky"><span>EGP 1,900 - one payment</span><a href="#/order?p=position">Order</a></div>
+</section>
+<section class="route" data-route="landing_recon">
+
+
+<div class="hero"><div class="wrap">
+  <div style="color:var(--teal);font-weight:700;font-size:15px">Product 3</div>
+  <h1>Bank Account Reconciliation</h1>
+  <p>Understand the difference before the auditor asks</p>
+  <a class="btn" href="#/order?p=recon">Order now</a>
+  <a class="btn ghost" href="#/pricing">Pricing</a>
+</div></div>
+<section><div class="wrap">
+  <h2>What the file does</h2><p class="lead">The file reads your bank statement items and your book items, marks each one matched or unmatched on both sides, and then states whether the difference is fully explained by the open items.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div><h2 style="font-size:22px">What is inside</h2><ul class="checks"><li>Up to 40 statement items and 40 book items</li><li>Match status per item on each side</li><li>Net unmatched items on each side</li><li>A clear result: fully explained or not explained</li><li>Arabic and English editions</li></ul></div>
+    <div><h2 style="font-size:22px">Who it is for</h2><ul class="checks"><li>An accountant closing the month by hand</li><li>A treasury officer reconciling several bank accounts</li><li>A company preparing for an annual audit</li></ul></div>
+  </div>
+  <div class="note" style="margin-top:22px">The file does not import PDF statements and does not connect to the bank; items are entered by hand.</div>
+  <div class="receipt" style="margin-top:22px;max-width:420px">
+    <div style="color:var(--grey);font-size:14px">Price</div>
+    <div style="font-size:26px;font-weight:700;color:var(--navy)">EGP 1,400</div>
+    <div style="margin-top:10px;font-size:14px;color:var(--grey)">One payment, no subscription. Private download link after the transfer is confirmed.</div>
+    <p style="margin-top:14px"><a class="btn" href="#/order?p=recon">Order</a></p>
+  </div>
+</div></section>
+<style>
+.sticky{position:fixed;inset-inline:0;bottom:0;background:#0F2A44;color:#fff;padding:12px 16px;display:flex;
+justify-content:space-between;align-items:center;gap:12px;font-size:15px;z-index:40}
+.sticky a{background:#0E7C7B;color:#fff;padding:10px 18px;border-radius:10px;font-weight:600}
+@media(min-width:901px){.sticky{display:none}}
+</style>
+<div class="sticky"><span>EGP 1,400 - one payment</span><a href="#/order?p=recon">Order</a></div>
+</section>
+<footer><div class="wrap"><div><strong>The Cashvera team</strong><br><span style="font-size:14px">Treasury and cash flow tools in Arabic and English</span></div><div style="font-size:14px">cashvera.templates@gmail.com</div></div></footer>
+<script>
+function route(){
+  var h=(location.hash||"#/").replace(/^#\//,"").split("?")[0];
+  var secs=document.querySelectorAll(".route"),found=null;
+  for(var i=0;i<secs.length;i++){secs[i].classList.remove("active");if(secs[i].getAttribute("data-route")===h){found=secs[i];}}
+  if(!found){for(var j=0;j<secs.length;j++){if(secs[j].getAttribute("data-route")===""){found=secs[j];}}}
+  if(found){found.classList.add("active");}
+  var t=document.querySelector(".route.active h1");document.title="Cashvera"+(t?" - "+t.innerText:"");
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+</script></body></html>
