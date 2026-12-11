@@ -50,3 +50,26 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 @media (max-width:900px){.grid{grid-template-columns:1fr}.order{grid-template-columns:1fr}.hero h1{font-size:32px}.nav{flex-wrap:wrap;height:auto;padding:8px 0 10px;gap:4px;justify-content:center}.brand{flex:none}.brand img{width:34px;height:34px;flex:none}.brand span{font-size:20px}nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;justify-content:center;width:100%}nav a{margin-inline-start:0}}
 
 .route{display:none}.route.active{display:block}
+
+/* --- 11 Dec: selling-first, real screenshots, states --- */
+.btn:active{transform:translateY(1px);filter:brightness(.94)}
+.card .thumb{display:block;width:100%;height:auto;border-radius:12px 12px 0 0;border-bottom:1px solid var(--line)}
+.hero-shot{display:block;width:100%;max-width:1040px;margin:22px auto 0;border:1px solid var(--line);border-radius:14px;background:#fff}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 6px}
+.gallery img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.gallery figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+@media (max-width:700px){.gallery{grid-template-columns:1fr}}
+.sticky-cta{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 0;z-index:30;box-shadow:0 -6px 18px rgba(15,42,68,.06)}
+.sticky-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sticky-cta .btn{padding:11px 18px;font-size:15px}
+.sticky-cta p{margin:0;font-size:13px;color:var(--grey)}
+.faq details[open]{background:#F7F4EF;border-color:var(--teal)}
+.faq details[open] summary{color:var(--teal)}
+.faq summary::after{content:"+";float:left;font-weight:700;color:var(--teal)}
+.faq details[open] summary::after{content:"\2212"}
+@media (max-width:760px){
+  header{position:static}
+  .nav{flex-wrap:nowrap;justify-content:space-between;height:auto;padding:8px 0;gap:10px}
+  nav{display:flex;flex-wrap:nowrap;width:auto;overflow-x:auto;gap:14px;font-size:14px;-webkit-overflow-scrolling:touch}
+  nav a{margin-inline-start:0;white-space:nowrap}
+}
