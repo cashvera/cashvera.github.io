@@ -13,4 +13,4 @@ Four product lines:
 
 No macros and no subscription. The paid editions ship unlocked, with no protected cells. The free LCR calculator keeps its calculation cells locked and takes inputs only. Every workbook carries sample data for a fictional bank.
 
-Each edition is documented in the methodology and assumptions guide, which ships as a PDF in English and Arabic.
+Each edition is documented in the eight-page methodology and assumptions guide, in English and Arabic, which includes a chapter on the ALM module.
