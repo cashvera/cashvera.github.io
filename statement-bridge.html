@@ -1,0 +1,113 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جسر الكشوف: مطابقة البنك والمزود | Cashvera</title>
+<meta name="description" content="ملف واحد يأخذ كشف البنك وملف تسوية المزود، ويطابقهما سطرًا بسطر، ويقول سبب عدم تطابق كل سطر، ويخرج قيدًا جاهزًا للاستيراد. عربي وإنجليزي.">
+<link rel="canonical" href="https://cashvera.github.io/en-statement-bridge.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cashvera"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:title" content="جسر الكشوف: مطابقة البنك والمزود | Cashvera"><meta property="og:description" content="Paste your bank export and your provider settlement file, map the columns once, and the file matches them, explains every difference and writes the journal. No macros, nothing connected."><meta property="og:url" content="https://cashvera.github.io/statement-bridge.html"><meta property="og:image" content="https://cashvera.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cashvera"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Treasury Pack: Cash Position and Reconciliation | Cashvera"><meta name="twitter:description" content="Two paid workbooks for whoever runs cash week to week: a 13-week multi-currency cash position and a bank reconciliation. Arabic and English, Excel or Google Sheets."><meta name="twitter:image" content="https://cashvera.github.io/og.png">
+<link rel="alternate" hreflang="ar" href="https://cashvera.github.io/statement-bridge.html">
+<link rel="alternate" hreflang="en" href="https://cashvera.github.io/en-statement-bridge.html">
+<link rel="alternate" hreflang="x-default" href="https://cashvera.github.io/statement-bridge.html">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://cashvera.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>.table th,.table td{text-align:start}.table td:first-child{text-align:center}</style></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="en.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt="Cashvera"><span>Cashvera</span></a>
+<nav><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="pricing.html">الترخيص</a><a href="faq.html">الأسئلة</a><a href="about.html">من نحن</a><a href="contact.html">اتصل بنا</a><a href="pack.html">الحزمة</a><a href="lcr-calculator.html">الحاسبة المجانية</a><a href="en-statement-bridge.html" style="font-weight:600">English</a></nav></div></header>
+
+<section><div class="wrap">
+<h1 style="font-size:34px;color:#0F2A44;margin:0 0 8px">جسر الكشوف</h1>
+<p class="lead">ملف واحد يأخذ كشف البنك وملف تسوية مزود الدفع، ويضعهما في شكل واحد، ويطابقهما سطرًا بسطر، ويقول لماذا لم
+يتطابق كل سطر، ويخرج قيدًا محاسبيًا جاهزًا للاستيراد. عربي وإنجليزي، على إكسل أو Google Sheets.</p>
+<div class="gallery">
+  <figure><img src="sb-checks.png" alt="صفحة الفحوص مع شريط أخضر جاهز"><figcaption>الفحوص: اثنان وعشرون فحصًا، والقيد يبقى فارغًا حتى تنجح</figcaption></figure>
+  <figure><img src="sb-exceptions.png" alt="صفحة الاستثناءات مع سبب لكل سطر غير مطابق"><figcaption>الاستثناءات: كل سطر غير مطابق مع السبب والمقابل</figcaption></figure>
+</div>
+<p style="margin:22px 0 0"><a class="btn" href="Statement-Bridge-Demo-v1.0.xlsx" download>نزّل الملف التجريبي</a>
+<span style="margin-right:14px;font-size:15px;color:#6b7b8a">بيانات وهمية في كل سطر. لا شيء يُثبَّت.</span></p>
+</div></section>
+
+<section><div class="wrap">
+<h2 style="color:#0F2A44;margin:34px 0 6px">ما يفعله</h2>
+<div class="grid">
+  <div class="card"><div class="body"><h3>أنت تلصق، وهو يربط</h3><p>ملف كل نظام يدخل في صفحته. تحسب رقم العمود الذي
+  يحمل التاريخ والمرجع والمبلغ، وتكتب الأرقام مرة واحدة. لا قالب يناسب كل بنك، فالملف يقرأ الأعمدة التي تشير إليها
+  بدل أن يفرض شكلًا ثابتًا.</p></div></div>
+  <div class="card"><div class="body"><h3>سجل واحد</h3><p>الجانبان ينتهيان في جدول واحد: التاريخ والمرجع والمبلغ
+  والاتجاه والعملة والملف الذي جاء منه السطر. كل ما بعده يعمل على هذا الجدول.</p></div></div>
+  <div class="card"><div class="body"><h3>أربع قواعد مطابقة بالترتيب</h3><p>نفس المبلغ ونفس المرجع أولًا، ثم نفس المبلغ
+  داخل نافذة التاريخ، ثم مبلغ البنك مقابل مبلغ المزود ناقص العمولة وضريبتها. ما يتبقى غير مطابق، ولا يُترك صامتًا.</p></div></div>
+  <div class="card"><div class="body"><h3>سبب على كل استثناء</h3><p>فرق توقيت، أو عمولة، أو فرق مبلغ، أو تكرار، أو
+  لا يوجد مقابل. وكل سبب يحمل تاريخ المقابل ومبلغه، فتُرسل الصفحة للمزود أو البنك بلا عمل إضافي.</p></div></div>
+  <div class="card"><div class="body"><h3>قيد متوازن</h3><p>قيد مزدوج لكل زوج مطابق: البنك والتسوية والعمولات والضريبة،
+  وسطر منفصل لما لا تفسره العمولة. المدين يساوي الدائن بالبناء، والإجماليات مربوطة بالسطور المطابقة.</p></div></div>
+  <div class="card"><div class="body"><h3>فحوص توقفه</h3><p>اثنان وعشرون فحصًا تعمل قبل الإفراج عن أي شيء. إذا لم
+  يتطابق إجمالي مع الكشف يبقى القيد فارغًا ويكتب الشريط توقف. قيد معقول مبني على إجمالي مكسور أسوأ من لا قيد.</p></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2 style="color:#0F2A44;margin:26px 0 10px">قواعد المطابقة الأربع</h2>
+<table class="table">
+<thead><tr><th style="width:64px">الترتيب</th><th>القاعدة</th><th>ما تلتقطه</th></tr></thead>
+<tbody>
+<tr><td>١</td><td>نفس المبلغ ونفس المرجع</td><td>الحالة العادية، وأقوى دليل. لا يُفحص التاريخ.</td></tr>
+<tr><td>٢</td><td>نفس المبلغ، والتاريخان داخل النافذة</td><td>دفعة بلا مرجع في أحد الجانبين، أو مرجع أعاد البنك كتابته.</td></tr>
+<tr><td>٣</td><td>مبلغ البنك يساوي مبلغ المزود ناقص العمولة وضريبتها</td><td>التسوية العادية: المزود يخصم عمولته قبل الدفع.</td></tr>
+<tr><td>٤</td><td>لا مطابقة</td><td>ينتقل إلى صفحة الاستثناءات مع سبب مذكور، لا كفرق عارٍ.</td></tr>
+</tbody></table>
+</div></section>
+
+<section><div class="wrap">
+<h2 style="color:#0F2A44;margin:26px 0 10px">ما لا يفعله</h2>
+<ul class="checks">
+<li>لا يتصل بأي بنك أو مزود أو نظام محاسبة. لا واجهة برمجية ولا تسجيل دخول ولا سيرفر ولا ماكرو. أنت تلصق الملفات.</li>
+<li>لا يخزّن أي عمولة أو ضريبة أو فائدة أو سعر صرف. العمولات تأتي من ملف المزود أو تكون غائبة.</li>
+<li>عملة واحدة لكل تشغيل. إذا حمل الملفان عملتين مختلفتين يوقفك فحص بدل التحويل بسعر لم يتفق عليه أحد.</li>
+<li>مطابقة سطر بسطر فقط. إذا كان المزود يدفع مبلغًا مجمعًا لمئات المبيعات، صدّر سطور الدفعات لا سطور المبيعات.</li>
+<li>مئتا سطر لكل جانب في التشغيل، لمزود واحد وحساب بنك واحد. وفحص يخبرك عندما يكون اللصق أطول من سعة الملف.</li>
+<li>لا يحكم بما هو صحيح. يعرض الفرق والسبب، والقرار لك.</li>
+</ul>
+</div></section>
+
+<section><div class="wrap">
+<h2 style="color:#0F2A44;margin:26px 0 10px">لمن هو</h2>
+<p class="lead">لمحاسب أو مسك دفاتر يُقفل شهرًا مقابل مزود دفع، أو مدير مالي في شركة تقبض بالبطاقة أو المحفظة، أو من
+أُرسل إليه ملف تسوية وكشف بنك وطُلب منه أن يجعلهما يتفقان. وإن كنت تحتاج صورة السيولة لا التسوية، فـ<a href="pack.html">حزمة
+الخزينة</a> تغطي ذلك.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2 style="color:#0F2A44;margin:26px 0 10px">ما تحصل عليه</h2>
+<ul class="checks">
+<li>مصنف واحد، عربي من اليمين إلى اليسار وإنجليزي من اليسار إلى اليمين، مع الملف التجريبي ببيانات وهمية.</li>
+<li>إحدى عشرة صفحة: الإعداد وربط الأعمدة، وصفحتا اللصق، والسجل، والمطابقة، والاستثناءات، والقيد، والفحوص.</li>
+<li>بلا ماكرو وبلا إضافات وبلا كلمة سر. كل الخلايا قابلة للتعديل، فلا شيء مخفي عنك.</li>
+<li>ترخيص مستخدم واحد، لمنشأة واحدة. بلا اشتراك وبلا تجديد تلقائي.</li>
+<li>تحديثات مجانية للإصدار الأول.</li>
+</ul>
+<div class="note" style="margin-top:16px">جرّبه قبل الشراء: الملف التجريبي أعلاه يشغّل الملف كاملًا على أرقام وهمية،
+وفيها تكرار وفرق توقيت ودفعة لا تتطابق أصلًا.</div>
+</div></section>
+
+<section><div class="wrap">
+<h2 style="color:#0F2A44;margin:26px 0 10px">أسئلة سريعة</h2>
+<div class="faq"><details><summary>هل أحتاج إكسل مدفوع؟</summary><p>لا. يعمل على إكسل وGoogle Sheets بالحساب المجاني.
+وفي Google Sheets لا تُقفل المعادلات، فلا تكتب فوقها.</p></details></div>
+<div class="faq"><details><summary>هل يقرأ كشف البنك تلقائيًا؟</summary><p>لا. تصدّر الكشف من بنكك وتلصقه. وهذا هو المقصود:
+لا شيء متصل بحساباتك، ولا يحتاج أي بنك أن يوافق على شيء.</p></details></div>
+<div class="faq"><details><summary>وماذا لو كان ملف مزودي مختلفًا عن المثال؟</summary><p>لهذا يوجد ربط الأعمدة. تشير إلى
+الأعمدة التي تحمل التاريخ والمرجع والإجمالي والعمولة والضريبة، والملف يقرؤها.</p></details></div>
+<div class="faq"><details><summary>هل أستخدمه لأكثر من مزود؟</summary><p>مزود واحد وحساب بنك واحد لكل تشغيل. ولمزود
+ثانٍ انسخ المصنف. هذا يُبقي كل تشغيل مربوطًا بإجمالي كشف واحد.</p></details></div>
+<div class="faq"><details><summary>من أين أشتريه؟</summary><p>من eFinancialModels، عبر متجر Cashvera. الصفحة تُفتح هناك
+ويصلك الملف بالتنزيل.</p></details></div>
+</div></section>
+
+<section><div class="wrap" style="padding-bottom:40px">
+<p style="font-size:15px;color:#6b7b8a">لست متأكدًا أنه يناسب ملفاتك؟ أرسل سطرًا واحدًا من كل ملف بعد تغيير الأرقام،
+ونقول لك هل يعمل عليها.</p>
+</div></section>
+
+<footer><div class="wrap"><div><strong>Cashvera</strong><br><span style="font-size:14px">مشروع مستقل: أدوات خزينة وتدفق نقدي بالعربية والإنجليزية</span></div><div style="font-size:14px">cashvera.templates@gmail.com</div></div></footer>
+</body></html>
