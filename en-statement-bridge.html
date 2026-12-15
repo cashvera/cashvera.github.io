@@ -1,0 +1,121 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statement Bridge: bank and provider reconciliation | Cashvera</title>
+<meta name="description" content="One workbook that takes a bank statement and a payment provider settlement file, matches them line by line, states why each unmatched line did not match, and writes a journal you can import. Arabic and English, Excel or Google Sheets.">
+<link rel="canonical" href="https://cashvera.github.io/en-statement-bridge.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cashvera"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:title" content="Statement Bridge: bank and provider reconciliation | Cashvera"><meta property="og:description" content="Paste your bank export and your provider settlement file, map the columns once, and the file matches them, explains every difference and writes the journal. No macros, nothing connected."><meta property="og:url" content="https://cashvera.github.io/en-statement-bridge.html"><meta property="og:image" content="https://cashvera.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cashvera"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Treasury Pack: Cash Position and Reconciliation | Cashvera"><meta name="twitter:description" content="Two paid workbooks for whoever runs cash week to week: a 13-week multi-currency cash position and a bank reconciliation. Arabic and English, Excel or Google Sheets."><meta name="twitter:image" content="https://cashvera.github.io/og.png">
+<link rel="alternate" hreflang="ar" href="https://cashvera.github.io/statement-bridge.html">
+<link rel="alternate" hreflang="en" href="https://cashvera.github.io/en-statement-bridge.html">
+<link rel="alternate" hreflang="x-default" href="https://cashvera.github.io/statement-bridge.html">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://cashvera.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>.table th,.table td{text-align:start}.table td:first-child{text-align:center}</style></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="en.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt="Cashvera"><span>Cashvera</span></a>
+<nav><a href="en.html">Home</a><a href="en-products.html">Products</a><a href="en-pricing.html">Licensing</a><a href="en-faq.html">FAQ</a><a href="en-about.html">About</a><a href="en-contact.html">Contact</a><a href="en-pack.html">The Pack</a><a href="en-lcr-calculator.html">Free Calculator</a><a href="statement-bridge.html" style="font-weight:600">العربية</a></nav></div></header>
+
+<section><div class="wrap">
+<h1 style="font-size:34px;color:#0F2A44;margin:0 0 8px">Statement Bridge</h1>
+<p class="lead">One workbook that takes your bank statement and your payment provider's settlement file, puts both into
+the same shape, matches them line by line, states why every line that does not match did not match, and writes a
+journal you can import. Arabic and English, Excel or Google Sheets.</p>
+<div class="gallery">
+  <figure><img src="sb-checks.png" alt="The checks sheet with a green ready banner"><figcaption>The checks: twenty-two gates, and a journal that stays empty until they pass</figcaption></figure>
+  <figure><img src="sb-exceptions.png" alt="Exception page with a stated reason for every unmatched line"><figcaption>Exceptions: every unmatched line, with the reason and the counterpart</figcaption></figure>
+</div>
+<p style="margin:22px 0 0"><a class="btn" href="Statement-Bridge-Demo-v1.0.xlsx" download>Download the demo file</a>
+<span style="margin-left:14px;font-size:15px;color:#6b7b8a">Made-up data, every line. Nothing to install.</span></p>
+</div></section>
+
+<section><div class="wrap">
+<h2 style="color:#0F2A44;margin:34px 0 6px">What it does</h2>
+<div class="grid">
+  <div class="card"><div class="body"><h3>You paste, it maps</h3><p>Each system's export goes into its own sheet. You
+  count which column holds the date, the reference and the amount, and type those numbers once. No template fits every
+  bank, so the file reads the columns you point at instead of demanding a fixed layout.</p></div></div>
+  <div class="card"><div class="body"><h3>One ledger</h3><p>Both sides end up in the same table: date, reference,
+  amount, direction, currency, and which file the line came from. Everything after this works on that table.</p></div></div>
+  <div class="card"><div class="body"><h3>Four match rules, in order</h3><p>Same amount and reference first, then same
+  amount inside your date window, then the bank amount against the provider amount less its fee and the VAT on the fee.
+  What is left is unmatched, and it is not left silent.</p></div></div>
+  <div class="card"><div class="body"><h3>A reason on every exception</h3><p>Timing, fee, amount difference, duplicate,
+  or nothing on the other side. Each one carries the counterpart's date and amount, so the page can be sent to the
+  provider or the bank without further work.</p></div></div>
+  <div class="card"><div class="body"><h3>A journal that balances</h3><p>One double entry per matched pair: bank, clearing,
+  fees, VAT, and a separate line for anything the fee does not explain. Debits equal credits by construction, and the
+  totals are tied back to the matched lines.</p></div></div>
+  <div class="card"><div class="body"><h3>Checks that stop it</h3><p>Twenty-two checks run before anything is released.
+  If a total does not tie to the statement, the journal stays empty and the banner says stop. A plausible journal built
+  on a broken total is worse than no journal.</p></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2 style="color:#0F2A44;margin:26px 0 10px">The four match rules</h2>
+<table class="table">
+<thead><tr><th style="width:64px">Order</th><th>Rule</th><th>What it catches</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Same amount and same reference</td><td>The ordinary case, and the strongest evidence. The date is not checked.</td></tr>
+<tr><td>2</td><td>Same amount, dates inside your window</td><td>A payment with no reference on one side, or a reference the bank rewrote.</td></tr>
+<tr><td>3</td><td>Bank amount equals the provider amount less fee and VAT on fee</td><td>The normal settlement: the provider keeps its fee before it pays.</td></tr>
+<tr><td>4</td><td>Nothing matched</td><td>Goes to the exception page with a stated reason, never as a bare difference.</td></tr>
+</tbody></table>
+</div></section>
+
+<section><div class="wrap">
+<h2 style="color:#0F2A44;margin:26px 0 10px">What it does not do</h2>
+<ul class="checks">
+<li>It does not connect to any bank, provider or accounting system. No API, no login, no server, no macros. You paste exports in.</li>
+<li>It stores no fee, VAT, interest or exchange rate. Fees come from your provider file or they are absent.</li>
+<li>One currency per run. If your two files hold different currencies, a check stops you rather than converting at a rate nobody agreed.</li>
+<li>Line-to-line matching only. If your provider pays one lump sum for hundreds of sales, export the payout lines, not the sales lines.</li>
+<li>Two hundred lines per side per run, one provider and one bank account. A check tells you when a paste is longer than the file holds.</li>
+<li>It does not decide what is correct. It shows the difference and the reason, and you decide.</li>
+</ul>
+</div></section>
+
+<section><div class="wrap">
+<h2 style="color:#0F2A44;margin:26px 0 10px">Who it is for</h2>
+<p class="lead">An accountant or bookkeeper closing a month against a payment provider, a finance manager in a company
+that takes card or wallet payments, or anyone who has been sent a settlement file and a bank statement and asked to
+make them agree. If you need the cash picture rather than the settlement, the
+<a href="en-pack.html">Treasury Pack</a> covers that instead.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2 style="color:#0F2A44;margin:26px 0 10px">What you get</h2>
+<ul class="checks">
+<li>One workbook, Arabic right-to-left and English left-to-right, plus the demo file with made-up data.</li>
+<li>Eleven sheets: setup and column mapping, two staging sheets, the ledger, the match sheet, the exception page, the journal and the checks.</li>
+<li>No macros, no add-ins, no password. Every cell is editable, so nothing is hidden from you.</li>
+<li>One-user licence, one business. No subscription, no automatic renewal.</li>
+<li>Free updates to version 1.</li>
+</ul>
+<div class="note" style="margin-top:16px">Try it before you buy: the demo file above runs the whole thing on invented
+numbers, including a duplicate, a timing gap and a payment that does not match at all.</div>
+</div></section>
+
+<section><div class="wrap">
+<h2 style="color:#0F2A44;margin:26px 0 10px">Quick questions</h2>
+<div class="faq"><details><summary>Do I need paid Excel?</summary><p>No. It runs in Excel and in Google Sheets on a free
+account. In Google Sheets the formulas are not locked, so do not type over them.</p></details></div>
+<div class="faq"><details><summary>Does it read my bank statement automatically?</summary><p>No. You export the statement
+from your bank and paste it in. That is the point: nothing is connected to your accounts, and no bank has to approve
+anything.</p></details></div>
+<div class="faq"><details><summary>What if my provider's file looks nothing like the demo?</summary><p>That is what the
+column mapping is for. You point at whichever columns hold the date, the reference, the gross, the fee and the VAT,
+and the file reads those.</p></details></div>
+<div class="faq"><details><summary>Can I use it for more than one provider?</summary><p>One provider and one bank account
+per run. For a second provider, copy the workbook. That keeps every run tied to one statement total.</p></details></div>
+<div class="faq"><details><summary>Where can I buy it?</summary><p>On eFinancialModels, from the Cashvera store. The page
+opens there and the file reaches you by download.</p></details></div>
+</div></section>
+
+<section><div class="wrap" style="padding-bottom:40px">
+<p style="font-size:15px;color:#6b7b8a">Not sure it fits your files? Send one line from each export, with the numbers
+changed, and we will tell you whether it will run on them.</p>
+</div></section>
+
+<footer><div class="wrap"><div><strong>Cashvera</strong><br><span style="font-size:14px">An independent project: treasury and cash flow tools in Arabic and English</span></div><div style="font-size:14px">cashvera.templates@gmail.com</div></div></footer>
+</body></html>
