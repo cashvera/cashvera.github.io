@@ -1,0 +1,114 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Liquidity and ALM Model Pack: Screenshots of the Real Workbooks | Cashvera</title>
+<meta name="description" content="Every sheet of the Liquidity and ALM model pack, captured from the real Excel workbooks: the inputs, the LCR lines, the maturity ladder, the funding plan, the checks tab and the ALCO page. Fictional bank data, no prices, no payment on this site.">
+<link rel="canonical" href="https://cashvera.github.io/en-liquidity-alm-proof.html">
+<link rel="alternate" hreflang="ar" href="https://cashvera.github.io/liquidity-alm-proof.html">
+<link rel="alternate" hreflang="en" href="https://cashvera.github.io/en-liquidity-alm-proof.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cashvera">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:title" content="Inside the Liquidity and ALM Model Pack: the real workbooks"><meta property="og:description" content="Screenshots of every sheet in the pack, captured from the actual Excel files, on a fictional bank's data.">
+<meta property="og:url" content="https://cashvera.github.io/en-liquidity-alm-proof.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0 6px}
+.cap{font-size:14px;color:var(--grey);margin:0 0 26px}
+.cap b{color:var(--navy)}
+.proofgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:22px 0}
+.proofgrid figure{margin:0}
+.proofgrid img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.proofgrid figcaption{font-size:13px;color:var(--grey);margin-top:8px}
+@media(max-width:760px){.proofgrid{grid-template-columns:1fr}}
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0 6px}
+.figscroll a{display:block}
+.figscroll img{display:block;width:100%;min-width:640px;height:auto;border:0;border-radius:0;margin:0}
+@media(min-width:900px){.figscroll img{min-width:0}}
+
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+</style>
+<script data-goatcounter="https://cashvera.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="en.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt="Cashvera"><span>Cashvera</span></a>
+<nav><a href="en.html">Home</a><a href="en-products.html">Products</a><a href="en-pricing.html">Licensing</a><a href="en-faq.html">FAQ</a><a href="en-about.html">About</a><a href="en-contact.html">Contact</a><a href="en-pack.html">The Pack</a><a href="en-lcr-calculator.html">Free Calculator</a><a href="en-liquidity-alm.html" style="font-weight:600">Liquidity &amp; ALM</a><a href="liquidity-alm-proof.html">العربية</a></nav></div></header>
+
+<section><div class="wrap">
+<h1 style="font-size:34px;color:#0F2A44;margin:0 0 8px">Inside the model pack</h1>
+<p class="lead">This page is not a description of the pack. Every image below is a screenshot taken from the workbook itself, and every figure in the captions is a value the file calculated. The data is a fictional bank's, labelled that way in red at the top of every sheet.</p>
+<p style="max-width:760px">The pack is two Excel models, LCR and NSFR, plus a maturity ladder, a twelve-month funding plan, an ALCO page, a dashboard and a checks sheet. What follows is one sheet at a time, in the order a treasurer would work through them.</p>
+<p class="note" style="max-width:760px">Screenshots are from version 1.0 of the files. If a later version changes a layout, this page is updated with it; the figures shown belong to the sample data that ships in the file.</p>
+</div></section>
+
+<section style="background:#F7F4EF"><div class="wrap">
+<h2>The free calculator, working</h2>
+<p class="lead">The free twelve-month LCR calculator is a real model, not a teaser. These three screenshots are the file opened in Excel: the inputs, the ratio, and the checks sheet that has to pass before you use a number.</p>
+<div class="figscroll"><a href="calc-inputs.png" target="_blank" rel="noopener"><img src="calc-inputs.png" alt="The free LCR calculator open in Excel, showing the INPUTS sheet with the Level 1, Level 2A and Level 2B lines and their balances and factors"></a></div>
+<p class="cap"><b>INPUTS.</b> Every balance and every factor on one sheet, with the haircut beside each line. Blue cells take values; the rest are formulas.</p>
+<div class="table">
+<table>
+<thead><tr><th>Line</th><th>Working</th><th style="text-align:right">Result</th></tr></thead>
+<tbody>
+<tr><td>Level 1 assets</td><td>350 cash + 1,450 central bank reserves + 2,400 sovereign at 0% risk weight</td><td style="text-align:right">4,200.0</td></tr>
+<tr><td>Level 2A, after the 15% haircut</td><td>(600 + 300 + 100) × 0.85</td><td style="text-align:right">850.0</td></tr>
+<tr><td>Level 2B, after the haircuts</td><td>350 × 0.75 + 150 × 0.50</td><td style="text-align:right">337.5</td></tr>
+<tr><td>Liquid assets after the caps</td><td>4,200.0 + 850.0 + 337.5</td><td style="text-align:right">5,387.5</td></tr>
+<tr><td>Total cash outflows</td><td>six categories, each factor applied per line</td><td style="text-align:right">4,462.5</td></tr>
+<tr><td>Inflows allowed</td><td>1,052.5 gross, under the 75% cap of 3,346.9</td><td style="text-align:right">1,052.5</td></tr>
+<tr><td>Net cash outflows</td><td>4,462.5 - 1,052.5</td><td style="text-align:right">3,410.0</td></tr>
+<tr><td><strong>Liquidity coverage ratio</strong></td><td><strong>5,387.5 ÷ 3,410.0</strong></td><td style="text-align:right"><strong>1.58</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="cap" style="margin-top:10px">The arithmetic above is the sample bank's opening date, traceable line by line on the INPUTS sheet.</p>
+<div class="figscroll"><a href="calc-checks.png" target="_blank" rel="noopener"><img src="calc-checks.png" alt="The CHECKS sheet of the free LCR calculator showing three integrity checks and four status flags"></a></div>
+<p class="cap"><b>CHECKS.</b> Three integrity checks and four status flags. The file is not to be used until this sheet says all checks pass.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>The paid pack, sheet by sheet</h2>
+<p class="lead">The paid editions carry the same structure further: sixty monthly periods, three scenario sets selected from one cell, the NSFR model, and the pages a committee actually reads.</p>
+
+<img class="shot" src="pack-inputs.png" alt="The paid pack INPUTS sheet: liquidity coverage ratio over 60 monthly dates with three scenarios">
+<p class="cap"><b>INPUTS, sixty months, three scenarios.</b> The same line structure as the free calculator, extended to sixty reporting dates and three scenario sets chosen from a single cell. The header states the scenario in use; every line below reads from it.</p>
+
+<img class="shot" src="pack-lcr.png" alt="The LCR sheet of the paid pack: the line structure with the projection across sixty months and the chart of the ratio against the minimum">
+<p class="cap"><b>LCR, the whole projection.</b> Each Basel line, the haircuts and the caps, month by month to M60, with the ratio against the minimum as a chart at the foot of the same sheet. In the sample, the ratio opens at 158.0% and ends M60 at 146.4%.</p>
+
+<div class="proofgrid">
+<figure><img src="pack-ladder.png" alt="Maturity ladder with eight buckets, periodic and cumulative gap"><figcaption><b>Maturity ladder.</b> Assets and liabilities in eight buckets, with the periodic gap, the cumulative gap and a mismatch ratio. The note under the table reads the cumulative gap as the amount the funding plan has to roll or replace.</figcaption></figure>
+<figure><img src="pack-funding.png" alt="Twelve-month funding plan: contractual maturities against planned issuance, month by month"><figcaption><b>Funding plan.</b> Contractual maturities against planned issuance for each month, and the cumulative gap that comes out of the two. A negative cumulative figure is the amount still to be funded.</figcaption></figure>
+<figure><img src="pack-checks.png" alt="The checks sheet of the paid pack: three integrity checks, four status flags and a summary of the ratio"><figcaption><b>Checks.</b> Three integrity checks and four status flags over all sixty months, with the summary underneath: opening LCR 158.0%, lowest month 146.4%, average 152.0%, month 60 146.4%, lowest survival horizon 43.9 days.</figcaption></figure>
+<figure><img src="pack-dashboard.png" alt="The dashboard: LCR over sixty months, NSFR over sixty months and the HQLA composition in the first month"><figcaption><b>Dashboard.</b> Three charts reading straight from the LCR and NSFR sheets: the ratio over sixty months, the NSFR over sixty months, and the HQLA mix in the first month.</figcaption></figure>
+</div>
+
+<img class="shot" src="pack-alco.png" alt="The ALCO page: LCR, NSFR and survival horizon against minimums, EVE and NII sensitivities against limits, and a sign-off block">
+<p class="cap"><b>ALCO page.</b> One page for the committee, read from the model rather than retyped: LCR at the first month, month 12 and month 60, NSFR at the same dates, the survival horizon against its minimum, the worst EVE and NII changes against their limits, three points the committee is asked to note, and a sign-off block that stays empty until someone signs it.</p>
+</div></section>
+
+<section style="background:#F7F4EF"><div class="wrap">
+<h2>The checks tab catches its own errors</h2>
+<p class="lead">A green tick that cannot turn red is worse than no tick at all. Each of the three integrity checks was tested against deliberately broken input before it was called working.</p>
+<ul class="checks">
+  <li><strong>CHK-1, no negative balances.</strong> Each input line is tested on its own. Break one balance and this row goes red and names the line, instead of a total quietly absorbing it.</li>
+  <li><strong>CHK-2, liquid assets inside the Level 2 and Level 2B caps every month.</strong> Raise a Level 2 balance past its cap and the check fails for the month it happens, not for the file as a whole.</li>
+  <li><strong>CHK-3, on-balance-sheet funding not exceeding total assets.</strong> The check that catches a funding line entered twice or a balance pasted into the wrong block.</li>
+  <li><strong>STA-1 to STA-4 are flags, not tests.</strong> Months calculated, months below the minimum ratio, months where the inflow cap binds, months where a Level 2 cap binds. They report; they do not pass or fail. The page says so, rather than presenting them as four more checks.</li>
+</ul>
+</div></section>
+
+<section><div class="wrap">
+<h2>What this page does not show</h2>
+<ul class="checks">
+  <li>No real bank's data. Every figure above belongs to a fictional bank and is labelled that way inside the file.</li>
+  <li>No customer, no testimonial, no sales figure, and no claim about how any bank uses it.</li>
+  <li>The screenshots do not include the eight-page methodology guide, the assumption register or the change log. They are in the file, in Arabic and English.</li>
+  <li>Nothing on this page is a regulatory return or a claim of compliance with any regulator's reporting format.</li>
+  <li>No price is shown here, and no payment is taken on this site. Ask and we reply by email.</li>
+</ul>
+<h2 style="margin-top:34px">Ask for a copy</h2>
+<p class="lead">Tell us which edition you need and what you are trying to report, and we reply by email. If you want to see a particular sheet before deciding, say which one.</p>
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeplSEKsTGaYmW38X_n387_8IZPP4VP8uXkic0qOX0EGxqrDg/viewform" target="_blank" rel="noopener">Request a copy</a>
+<p class="note" style="margin-top:12px">Your details are used to reply to you and to decide what to build next; they are not sold, and you can ask us to delete them at any time.</p>
+<p style="margin-top:16px"><a href="en-liquidity-alm.html">Back to what the pack contains</a> · <a href="en-lcr-calculator.html">The free calculator</a></p>
+</div></section>
+<footer><div class="wrap"><div><strong>Cashvera</strong><br><span style="font-size:14px">An independent project: treasury and cash flow tools in Arabic and English</span></div><div style="font-size:14px">cashvera.templates@gmail.com</div></div></footer>
+</body></html>
