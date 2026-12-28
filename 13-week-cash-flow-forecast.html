@@ -1,0 +1,59 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قالب توقع التدفق النقدي لثلاثة عشر أسبوعًا في إكسل: البناء ومثال محسوب | Cashvera</title>
+<meta name="description" content="ما يجب أن يُظهره توقع التدفق النقدي لثلاثة عشر أسبوعًا، ومثال محسوب لأربعة أسابيع يسمّي الأسبوع الذي ينزل فيه النقد 25,000 تحت الحد، والخطأان اللذان يجعله عديم الفائدة.">
+<link rel="canonical" href="https://cashvera.github.io/13-week-cash-flow-forecast.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Cashvera"><meta property="og:title" content="قالب توقع التدفق النقدي لثلاثة عشر أسبوعًا في إكسل: البناء ومثال محسوب | Cashvera"><meta property="og:description" content="ما يجب أن يُظهره توقع التدفق النقدي لثلاثة عشر أسبوعًا، ومثال محسوب لأربعة أسابيع يسمّي الأسبوع الذي ينزل فيه النقد 25,000 تحت الحد، والخطأان اللذان يجعله عديم الفائدة."><meta property="og:url" content="https://cashvera.github.io/13-week-cash-flow-forecast.html"><meta property="og:image" content="https://cashvera.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="قالب توقع التدفق النقدي لثلاثة عشر أسبوعًا في إكسل: البناء ومثال محسوب | Cashvera"><meta name="twitter:description" content="ما يجب أن يُظهره توقع التدفق النقدي لثلاثة عشر أسبوعًا، ومثال محسوب لأربعة أسابيع يسمّي الأسبوع الذي ينزل فيه النقد 25,000 تحت الحد، والخطأان اللذان يجعله عديم الفائدة."><meta name="twitter:image" content="https://cashvera.github.io/og.png">
+<link rel="alternate" hreflang="ar" href="https://cashvera.github.io/13-week-cash-flow-forecast.html"><link rel="alternate" hreflang="en" href="https://cashvera.github.io/en-13-week-cash-flow-forecast.html"><link rel="alternate" hreflang="x-default" href="https://cashvera.github.io/13-week-cash-flow-forecast.html">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://cashvera.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>.table th,.table td{text-align:start}.calc{background:#F7F4EF;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:15px}.calc div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed #d9d2c6}.calc div:last-child{border:0;font-weight:700;color:var(--navy)}</style>
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt="Cashvera"><span>Cashvera</span></a>
+<nav><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="pricing.html">التراخيص</a><a href="faq.html">الأسئلة</a><a href="about.html">من نحن</a><a href="contact.html">تواصل</a><a href="pack.html">الحزمة</a><a href="lcr-calculator.html">الحاسبة المجانية</a><a href="en-13-week-cash-flow-forecast.html" style="font-weight:600">English</a></nav></div></header>
+<section><div class="wrap" style="max-width:760px"><article>
+<h1 style="font-size:32px;color:#0F2A44;margin:0 0 8px">قالب توقع التدفق النقدي لثلاثة عشر أسبوعًا</h1>
+<p style="color:#5A6B7B">Cashvera · 28 ديسمبر 2026 · 7 دقائق قراءة</p>
+
+<p class="lead">توقع التدفق النقدي لثلاثة عشر أسبوعًا يجيب سؤالًا لا يجيبه أي موازنة شهرية: في أي أسبوع ينزل الرصيد تحت الحد، وبكم. وثلاثة عشر أسبوعًا هي ربع سنة بالدقة التي تحدث فيها المدفوعات فعلًا.</p>
+
+<h2>ما يجب أن تُظهره الورقة</h2>
+<p>عمود لكل أسبوع، وخمسة سطور تؤدي العمل: رصيد أول المدة، والمقبوضات، والمدفوعات، وصافي الحركة، ورصيد آخر المدة. ورصيد آخر أسبوع هو رصيد أول الأسبوع التالي، وهي السلسلة الوحيدة المهمة. ثم خلية مسماة واحدة للحد الأدنى الذي لن تنزل تحته.</p>
+<table class="table">
+<thead><tr><th>السطر</th><th>ما يدخله</th><th>الفخ</th></tr></thead>
+<tbody>
+<tr><td>رصيد أول المدة</td><td>رصيد البنك الفعلي في بداية الأسبوع</td><td>البدء من نقد دفتري لا من نقد بنكي مُسوَّى</td></tr>
+<tr><td>المقبوضات</td><td>النقد المتوقع وصوله، مقسومًا إلى مؤكد ومتوقع</td><td>استخدام تواريخ الفواتير لا تاريخ تسوية المبلغ</td></tr>
+<tr><td>المدفوعات</td><td>رواتب وإيجار وموردون وضرائب وأقساط، كل في تاريخه الحقيقي</td><td>توزيع دفعة بالتساوي وهي تقع في أسبوع واحد</td></tr>
+<tr><td>صافي الحركة</td><td>المقبوضات ناقص المدفوعات</td><td>إدخال مقبوض غير مؤكد في الإجمالي</td></tr>
+<tr><td>رصيد آخر المدة</td><td>رصيد أول المدة زائد صافي الحركة</td><td>كسر السلسلة بعد تعديل يدوي</td></tr>
+</tbody></table>
+
+<h2>مثال محسوب، أربعة أسابيع</h2>
+<p>نقد أول المدة 120,000، والحد الأدنى المقبول 75,000. وكل الأرقام للتوضيح.</p>
+<table class="table">
+<thead><tr><th>الأسبوع</th><th>المقبوضات</th><th>المدفوعات</th><th>الصافي</th><th>آخر المدة</th></tr></thead>
+<tbody>
+<tr><td>الأسبوع 1</td><td>85,000</td><td>95,000</td><td>-10,000</td><td>110,000</td></tr>
+<tr><td>الأسبوع 2</td><td>60,000</td><td>120,000</td><td>-60,000</td><td><strong>50,000</strong></td></tr>
+<tr><td>الأسبوع 3</td><td>140,000</td><td>70,000</td><td>+70,000</td><td>120,000</td></tr>
+<tr><td>الأسبوع 4</td><td>55,000</td><td>90,000</td><td>-35,000</td><td>85,000</td></tr>
+</tbody></table>
+<p>الأسبوع الثاني يُقفل على 25,000 تحت الحد. وهذا هو ناتج التمرين كله: ليس سنة من الأرقام، بل أسبوع واحد مسمّى مبكرًا بما يكفي للتصرف. والقرار إما تأجيل 25,000 من المدفوعات إلى الأسبوع الثالث، أو تحصيل مقبوض واحد أبكر، أو ترتيب السحب على المكشوف قبل الأسبوع لا فيه.</p>
+<p>ولاحظ ما لا يقوله التوقع. لا يقول إن الربع بخير لأن الأسبوع الثالث قوي. المتوسطات تخفي بالضبط الأسبوع الذي يوجع.</p>
+
+<h2>الخطأان اللذان يجعلان التوقع عديم الفائدة</h2>
+<h3>1. بناؤه من قائمة الأرباح والخسائر</h3>
+<p>الربح رؤية محاسبية لفترة، والنقد تاريخ. فبيع بفاتورة في الأسبوع الأول وبأجل ستين يومًا لا يضيف شيئًا إلى الأسابيع من الأول إلى الثامن. ابدأ من رصيد البنك ومن تواريخ الدفع، ودع قائمة الأرباح والخسائر في مكانها. والاختبار بسيط: إن كان التوقع يمكن إعداده دون فتح كشف البنك، فهو ليس توقعًا نقديًا.</p>
+<h3>2. رقم مقبوضات واحد غير مفصول</h3>
+<p>رقم مقبوضات واحد لكل أسبوع لا يقول لك ماذا تطارد. افصل المؤكد عن المتوقع، وسمِّ العميل وراء المبالغ الكبيرة. وحين يقصر الأسبوع الثاني يصبح السؤال محددًا: أي من هذه المقبوضات الأربعة المتوقعة يمكن تقديمه، ومن نتصل به صباح الاثنين.</p>
+
+<h2>بناؤه في إكسل</h2>
+<p>الأسابيع في الأعمدة والسطور في الصفوف، بلا خلايا مدموجة، وورقة مدخلات واحدة. ضع الحد الأدنى في خلية مسماة ودع التنسيق الشرطي يلوّن الأسابيع التي تنزل تحته، فتجيب الورقة قبل أن تقرأ رقمًا. وأضف الفحوص التي توقف التوقع المكسور: آخر المدة يساوي أولها زائد الصافي في كل أسبوع، والسلسلة غير مكسورة من الأول إلى الثالث عشر، ورصيد أول المدة مربوط بكشف البنك الذي بدأت منه.</p>
+<div class="note" style="margin-top:22px"><strong>مجاني، وهو الخطوة الأولى الصحيحة.</strong> توقع التدفق النقدي لاثني عشر شهرًا مصنف مجاني بالعربية والإنجليزية، بورقة سيناريو ومعادلات محمية: <a href="https://docs.google.com/forms/d/e/1FAIpQLSeplSEKsTGaYmW38X_n387_8IZPP4VP8uXkic0qOX0EGxqrDg/viewform" target="_blank" rel="noopener">اطلبه ونرسله</a>. استخدمه لتتعلم الشكل قبل أن تنتقل إلى الأسبوعي.</div>
+<div class="note" style="margin-top:14px"><strong>وحين تحتاج الصورة الأسبوعية</strong>، فمركز السيولة متعدد العملات يعمل على ثلاثة عشر أسبوعًا وحتى عشرة حسابات وست عملات، محوّلة إلى عملة تقرير واحدة، ويُظهر الحساب الذي نزل تحت حده حتى لو كان الإجمالي سليمًا. يُباع مع ملف المطابقة في <a href="pack.html">حزمة الخزينة بـ59 دولارًا</a>. مستخدم واحد لمنشأة واحدة، بلا اشتراك.</div>
+
+</article></div></section>
+<footer><div class="wrap"><div><strong>Cashvera</strong><br><span style="font-size:14px">مشروع مستقل لأدوات الخزينة والتدفق النقدي بالعربية والإنجليزية</span></div><div style="font-size:14px">cashvera.templates@gmail.com</div></div></footer>
+</body></html>
