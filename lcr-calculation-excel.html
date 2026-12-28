@@ -1,0 +1,85 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حساب نسبة تغطية السيولة في إكسل: المعادلة والبنود ومثال محسوب | Cashvera</title>
+<meta name="description" content="كيف تحسب نسبة تغطية السيولة في إكسل: المعادلة، وما يدخل في المستويات 1 و2أ و2ب، ومثال محسوب بأرقام حقيقية، والخطأان اللذان يكسران النسبة.">
+<link rel="canonical" href="https://cashvera.github.io/lcr-calculation-excel.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Cashvera"><meta property="og:title" content="حساب نسبة تغطية السيولة في إكسل: المعادلة والبنود ومثال محسوب | Cashvera"><meta property="og:description" content="كيف تحسب نسبة تغطية السيولة في إكسل: المعادلة، وما يدخل في المستويات 1 و2أ و2ب، ومثال محسوب بأرقام حقيقية، والخطأان اللذان يكسران النسبة."><meta property="og:url" content="https://cashvera.github.io/lcr-calculation-excel.html"><meta property="og:image" content="https://cashvera.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="حساب نسبة تغطية السيولة في إكسل: المعادلة والبنود ومثال محسوب | Cashvera"><meta name="twitter:description" content="كيف تحسب نسبة تغطية السيولة في إكسل: المعادلة، وما يدخل في المستويات 1 و2أ و2ب، ومثال محسوب بأرقام حقيقية، والخطأان اللذان يكسران النسبة."><meta name="twitter:image" content="https://cashvera.github.io/og.png">
+<link rel="alternate" hreflang="ar" href="https://cashvera.github.io/lcr-calculation-excel.html"><link rel="alternate" hreflang="en" href="https://cashvera.github.io/en-lcr-calculation-excel.html"><link rel="alternate" hreflang="x-default" href="https://cashvera.github.io/lcr-calculation-excel.html">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://cashvera.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>.table th,.table td{text-align:start}.calc{background:#F7F4EF;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:15px}.calc div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed #d9d2c6}.calc div:last-child{border:0;font-weight:700;color:var(--navy)}</style>
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt="Cashvera"><span>Cashvera</span></a>
+<nav><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="pricing.html">التراخيص</a><a href="faq.html">الأسئلة</a><a href="about.html">من نحن</a><a href="contact.html">تواصل</a><a href="pack.html">الحزمة</a><a href="lcr-calculator.html">الحاسبة المجانية</a><a href="en-lcr-calculation-excel.html" style="font-weight:600">English</a></nav></div></header>
+<section><div class="wrap" style="max-width:760px"><article>
+<h1 style="font-size:32px;color:#0F2A44;margin:0 0 8px">حساب نسبة تغطية السيولة في إكسل</h1>
+<p style="color:#5A6B7B">Cashvera · 28 ديسمبر 2026 · 8 دقائق قراءة</p>
+
+<p class="lead">نسبة تغطية السيولة قسمة واحدة: الأصول السائلة عالية الجودة مقسومة على النقد الذي يمكن أن يخرج من البنك خلال ثلاثين يومًا. وكل ما يصعّبها يسكن في طرفي الكسر، لا في الحساب.</p>
+
+<h2>المعادلة</h2>
+<p><strong>نسبة تغطية السيولة = الأصول السائلة عالية الجودة ÷ صافي التدفقات النقدية الخارجة خلال ثلاثين يومًا.</strong></p>
+<p>صافي التدفقات الخارجة هو إجمالي التدفقات الخارجة ناقص الداخلة، والداخلة التي يجوز خصمها محدودة بـ75% من إجمالي الخارجة. وهذا السقف ليس قاعدة تقريب؛ وُضع لكيلا يبدو بنك سائلًا وهو يعدّ أموالًا يأمل وصولها.</p>
+<p>والأصول السائلة هي المستوى الأول بقيمته الاسمية، مضافًا إليه المستوى 2أ بعد خصم 15%، والمستوى 2ب بعد خصم 25% أو 50%، مع سقفين: ألا يتجاوز المستوى 2ب نسبة 15% من الأصول السائلة، وألا يتجاوز المستوى الثاني كله 40%.</p>
+
+<h2>مثال محسوب</h2>
+<p>الأرقام التالية هي البيانات التجريبية داخل حاسبتنا المجانية، لبنك افتراضي. كل رصيد فيها متخيَّل، والحساب حقيقي، ويمكنك أن تتبع كل سطر بيدك.</p>
+<table class="table">
+<thead><tr><th>البند</th><th>الرصيد</th><th>يُحتسب بـ</th></tr></thead>
+<tbody>
+<tr><td>المستوى 1: نقد وأوراق نقدية</td><td>350.00</td><td>350.00</td></tr>
+<tr><td>المستوى 1: أرصدة لدى البنك المركزي</td><td>1,450.00</td><td>1,450.00</td></tr>
+<tr><td>المستوى 1: أوراق سيادية ولدى البنك المركزي بوزن مخاطر صفر</td><td>2,400.00</td><td>2,400.00</td></tr>
+<tr><td>المستوى 2أ: سيادي بوزن 20%، وسندات شركات AA- فأعلى، وسندات مغطاة</td><td>1,000.00</td><td>850.00 بعد خصم 15%</td></tr>
+<tr><td>المستوى 2ب: أوراق مدعومة بعقاري مؤهلة</td><td>350.00</td><td>262.50 بعد خصم 25%</td></tr>
+<tr><td>المستوى 2ب: سندات شركات من A+ إلى BBB-</td><td>150.00</td><td>75.00 بعد خصم 50%</td></tr>
+</tbody></table>
+<div class="calc">
+<div><span>الأصول السائلة بعد الخصومات</span><span>5,387.50</span></div>
+<div><span>نسبة المستوى الثاني من الأصول السائلة</span><span>22.0% (السقف 40%)</span></div>
+<div><span>نسبة المستوى 2ب من الأصول السائلة</span><span>6.3% (السقف 15%)</span></div>
+</div>
+<p>لا يُقيَّد أي من السقفين هنا، فتبقى الأصول السائلة 5,387.50. ثم الطرف الآخر.</p>
+<table class="table">
+<thead><tr><th>فئة التدفقات الخارجة</th><th>الرصيد</th><th>الخارج الموزون</th></tr></thead>
+<tbody>
+<tr><td>ودائع التجزئة والمنشآت الصغيرة</td><td>7,900.00</td><td>530.00</td></tr>
+<tr><td>تمويل بالجملة غير مضمون</td><td>5,100.00</td><td>2,715.00</td></tr>
+<tr><td>تمويل مضمون</td><td>900.00</td><td>172.50</td></tr>
+<tr><td>مشتقات وتسهيلات غير مسحوبة ومتطلبات إضافية أخرى</td><td>2,520.00</td><td>615.00</td></tr>
+<tr><td>التزامات تعاقدية أخرى</td><td>400.00</td><td>400.00</td></tr>
+<tr><td>التزامات تمويل طارئة</td><td>1,000.00</td><td>30.00</td></tr>
+<tr><td><strong>إجمالي التدفقات الخارجة</strong></td><td></td><td><strong>4,462.50</strong></td></tr>
+</tbody></table>
+<div class="calc">
+<div><span>إجمالي التدفقات الداخلة بعد معاملاتها</span><span>1,052.50</span></div>
+<div><span>سقف الداخلة: 75% من 4,462.50</span><span>3,346.88، فالسقف غير مقيِّد</span></div>
+<div><span>صافي التدفقات الخارجة</span><span>4,462.50 - 1,052.50 = 3,410.00</span></div>
+<div><span>النسبة: 5,387.50 ÷ 3,410.00</span><span>158.0%</span></div>
+</div>
+<p>158.0% مقابل حد أدنى 100%. وإن اتبعت هذه السطور بآلة حاسبة وخرجت برقم مختلف، فالفرق غالبًا واحد من الخطأين أدناه.</p>
+
+<h2>ما يدخل في كل مستوى</h2>
+<p><strong>المستوى الأول</strong> بلا خصم: النقد والأوراق النقدية، وأرصدة لدى البنك المركزي بما فيها الاحتياطي الإلزامي، والأوراق الصادرة أو المضمونة من سيادي أو بنك مركزي أو مؤسسة تنمية متعددة الأطراف أو مؤسسة قطاع عام بوزن مخاطر صفر.</p>
+<p><strong>المستوى 2أ</strong> بخصم 15%: الجهات نفسها بوزن 20%، وسندات الشركات بتصنيف AA- فأعلى، والسندات المغطاة بتصنيف AA- فأعلى.</p>
+<p><strong>المستوى 2ب</strong> بخصم 25% على الأوراق المدعومة بعقاري المؤهلة، و50% على سندات الشركات من A+ إلى BBB- وعلى الأسهم المؤهلة.</p>
+
+<h2>الخطأان اللذان يكسران النسبة</h2>
+<h3>1. احتساب المستوى 2ب بقيمته الاسمية</h3>
+<p>350 من الأوراق المدعومة بعقاري لا تصبح 350 من الأصول السائلة، بل 262.50 بعد خصم 25%، ثم عليها أن تتسع داخل 15% من الأصول السائلة. في مثالنا تتسع بسهولة. وفي بنك رقيق المستوى الأول لن تتسع، والسقف يجب أن يُطبَّق قبل القسمة.</p>
+<p>والسقف دائري بطبيعته، لأن الأصول السائلة هي ما يُقاس عليه السقف. حُلّه في خلية واحدة بدل التخمين: إذا قيّد السقف، فالأصول السائلة تساوي المستوى الأول زائد المستوى 2أ مقسومًا على 0.85، ويكون المستوى 2ب عندئذ 15% منها. وفي إكسل، <code>=MIN(L2B_after_haircut, 0.15/0.85*(L1+L2A_after_haircut))</code> يعطيك المستوى 2ب الجائز، وبالشكل نفسه يعمل سقف 40% للمستوى الثاني بـ0.40/0.60.</p>
+<h3>2. خصم التدفقات الداخلة كاملة</h3>
+<p>الداخلة محدودة بـ75% من الخارجة. افترض أن البنك نفسه توقع 4,000 داخلة بدل 1,052.50. الحساب الساذج يعطي صافي خارج 462.50 ونسبة 1,165%. والصحيح يخصم 3,346.88 ويترك 1,115.63 صافي خارج، بنسبة 483%. الاثنان مريحان، لكن واحدًا فقط هو الرقم الذي سيقبله الرقيب، وفي بنك أضيق يحدد الفرق نجاح النسبة من رسوبها.</p>
+
+<h2>فخ آخر، إن كنت تُبلّغ في الخليج</h2>
+<p>حيث لا يوجد نظام تأمين ودائع فعّال، لا تحصل ودائع التجزئة المستقرة على نسبة المؤمَّن. والبنوك التي تنسخ قالبًا أوروبيًا وتترك 5% على تلك السطور تبخس تدفقاتها الخارجة وتبالغ في نسبتها. والشيء نفسه ينطبق على ودائع المنشآت الصغيرة، التي تُعامَل كتجزئة فقط حتى الحد المعلن.</p>
+
+<h2>تنفيذها في إكسل</h2>
+<p>ثلاث أوراق تكفي: مدخلات، وحساب، وفحوص. أبقِ كل رصيد وكل معامل في سطره حتى يستطيع المراجع تتبع سطر واحد من الرصيد إلى النتيجة، وضع السقوف في خلايا مسماة لا داخل المعادلات. ثم أضف الفحوص التي يجب أن تفشل عند وجود خطأ: لا أرصدة سالبة، والأصول السائلة داخل سقفي المستوى الثاني و2ب في كل شهر، والتمويل في الميزانية لا يتجاوز إجمالي الأصول. وفحص أخضر لا يستطيع أن يصير أحمر أسوأ من لا فحص.</p>
+<div class="note" style="margin-top:22px"><strong>ابدأ بالحاسبة المجانية.</strong> هي الملف الذي جاءت منه هذه الأرقام: اثنا عشر تاريخ تقرير شهريًا، وبنود بازل 3 كما وردت في دليل البنك المركزي السعودي ودليل مصرف الإمارات المركزي، والخصومات والسقوف مطبقة، وثلاثة فحوص للتحقق وأربعة مؤشرات حالة، بالعربية والإنجليزية، وبلا بريد إلكتروني. <a href="lcr-calculator.html">نزّل حاسبة تغطية السيولة المجانية</a>.</div>
+<div class="note" style="margin-top:14px"><strong>وإذا احتجت أكثر من اثني عشر شهرًا.</strong> نموذج تغطية السيولة المدفوع يعمل على ستين شهرًا بثلاث مجموعات سيناريوهات قابلة للاختيار، مع سجل افتراضات وسجل تغييرات: <a href="https://flevy.com/browse/marketplace/liquidity-coverage-ratio-model-for-bank-treasuries-14723" target="_blank" rel="noopener">نموذج تغطية السيولة، 149 دولارًا على Flevy</a>. ومع نموذج صافي التمويل المستقر وسلّم إعادة التسعير وخطة التمويل وصفحة لجنة الأصول والخصوم يصير <a href="https://flevy.com/browse/marketplace/bank-liquidity-and-alm-pack-with-lcr-nsfr-and-alco-14725" target="_blank" rel="noopener">الحزمة الكاملة، 299 دولارًا</a>. والترخيص في الاثنين: عشرون مستخدمًا داخل منشأة واحدة، للاستخدام الداخلي، بلا إعادة توزيع.</div>
+
+</article></div></section>
+<footer><div class="wrap"><div><strong>Cashvera</strong><br><span style="font-size:14px">مشروع مستقل لأدوات الخزينة والتدفق النقدي بالعربية والإنجليزية</span></div><div style="font-size:14px">cashvera.templates@gmail.com</div></div></footer>
+</body></html>
