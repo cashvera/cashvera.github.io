@@ -73,3 +73,13 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
   nav{display:flex;flex-wrap:nowrap;width:auto;overflow-x:auto;gap:14px;font-size:14px;-webkit-overflow-scrolling:touch}
   nav a{margin-inline-start:0;white-space:nowrap}
 }
+
+/* --- 28 Dec: phone-width overflow fix ---
+   Wide data tables forced the layout viewport wider than the phone, so the whole page
+   scrolled sideways on RTL pages. The table now scrolls inside its own box, and the
+   header nav is allowed to shrink. */
+@media (max-width:760px){
+  .nav,.nav nav,nav{min-width:0}
+  table.table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  table.table th,table.table td{white-space:normal}
+}
