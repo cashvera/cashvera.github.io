@@ -1,0 +1,85 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LCR Calculation in Excel: Formula, Lines and a Worked Example | Cashvera</title>
+<meta name="description" content="How to calculate the liquidity coverage ratio in Excel: the formula, what counts in Level 1, 2A and 2B, a worked example with real arithmetic, and the two mistakes that break the ratio.">
+<link rel="canonical" href="https://cashvera.github.io/en-lcr-calculation-excel.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Cashvera"><meta property="og:title" content="LCR Calculation in Excel: Formula, Lines and a Worked Example | Cashvera"><meta property="og:description" content="How to calculate the liquidity coverage ratio in Excel: the formula, what counts in Level 1, 2A and 2B, a worked example with real arithmetic, and the two mistakes that break the ratio."><meta property="og:url" content="https://cashvera.github.io/en-lcr-calculation-excel.html"><meta property="og:image" content="https://cashvera.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="LCR Calculation in Excel: Formula, Lines and a Worked Example | Cashvera"><meta name="twitter:description" content="How to calculate the liquidity coverage ratio in Excel: the formula, what counts in Level 1, 2A and 2B, a worked example with real arithmetic, and the two mistakes that break the ratio."><meta name="twitter:image" content="https://cashvera.github.io/og.png">
+<link rel="alternate" hreflang="ar" href="https://cashvera.github.io/lcr-calculation-excel.html"><link rel="alternate" hreflang="en" href="https://cashvera.github.io/en-lcr-calculation-excel.html"><link rel="alternate" hreflang="x-default" href="https://cashvera.github.io/lcr-calculation-excel.html">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://cashvera.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>.table th,.table td{text-align:start}.calc{background:#F7F4EF;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:15px}.calc div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed #d9d2c6}.calc div:last-child{border:0;font-weight:700;color:var(--navy)}</style>
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="en.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExMiIgZmlsbD0iIzBGMkE0NCIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iIzBFN0M3QiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjIxMiIgeT0iMjIyIiB3aWR0aD0iNzIiIGhlaWdodD0iMTYyIiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjMxMiIgeT0iMTUwIiB3aWR0aD0iNzIiIGhlaWdodD0iMjM0IiByeD0iMjAiIGZpbGw9IiMwRTdDN0IiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxMTIiIHI9IjI2IiBmaWxsPSIjQzlBMjI3Ii8+Cjwvc3ZnPgo=" alt="Cashvera"><span>Cashvera</span></a>
+<nav><a href="en.html">Home</a><a href="en-products.html">Products</a><a href="en-pricing.html">Licensing</a><a href="en-faq.html">FAQ</a><a href="en-about.html">About</a><a href="en-contact.html">Contact</a><a href="en-pack.html">The Pack</a><a href="en-lcr-calculator.html">Free Calculator</a><a href="lcr-calculation-excel.html" style="font-weight:600">العربية</a></nav></div></header>
+<section><div class="wrap" style="max-width:760px"><article>
+<h1 style="font-size:32px;color:#0F2A44;margin:0 0 8px">LCR calculation in Excel</h1>
+<p style="color:#5A6B7B">Cashvera · 28 December 2026 · 8 min read</p>
+
+<p class="lead">The liquidity coverage ratio is one division: high-quality liquid assets over the cash that can leave the bank in the next 30 days. Everything difficult about it lives in the two halves of that fraction, not in the arithmetic.</p>
+
+<h2>The formula</h2>
+<p><strong>LCR = HQLA ÷ net cash outflows over 30 days.</strong></p>
+<p>Net cash outflows are total outflows less inflows, and the inflows you may subtract are capped at 75% of total outflows. That cap is not a rounding rule; it is there so a bank cannot look liquid by counting money it hopes will arrive.</p>
+<p>HQLA is Level 1 at face value, plus Level 2A after a 15% haircut, plus Level 2B after a 25% or 50% haircut, with two ceilings: Level 2B may not exceed 15% of HQLA, and all of Level 2 together may not exceed 40%.</p>
+
+<h2>A worked example</h2>
+<p>The figures below are the sample data inside our free LCR calculator, for a fictional bank. Every balance is invented. The arithmetic is the real thing, and you can check each line by hand.</p>
+<table class="table">
+<thead><tr><th>Line</th><th>Balance</th><th>Counts as</th></tr></thead>
+<tbody>
+<tr><td>Level 1: coins and banknotes</td><td>350.00</td><td>350.00</td></tr>
+<tr><td>Level 1: central bank reserves</td><td>1,450.00</td><td>1,450.00</td></tr>
+<tr><td>Level 1: sovereign and central bank securities, 0% risk weight</td><td>2,400.00</td><td>2,400.00</td></tr>
+<tr><td>Level 2A: sovereign 20% risk weight, corporate AA- and above, covered bonds</td><td>1,000.00</td><td>850.00 after the 15% haircut</td></tr>
+<tr><td>Level 2B: qualifying RMBS</td><td>350.00</td><td>262.50 after 25%</td></tr>
+<tr><td>Level 2B: corporate A+ to BBB-</td><td>150.00</td><td>75.00 after 50%</td></tr>
+</tbody></table>
+<div class="calc">
+<div><span>HQLA, after haircuts</span><span>5,387.50</span></div>
+<div><span>Level 2 share of HQLA</span><span>22.0% (cap 40%)</span></div>
+<div><span>Level 2B share of HQLA</span><span>6.3% (cap 15%)</span></div>
+</div>
+<p>Neither cap binds here, so HQLA stands at 5,387.50. Now the other half.</p>
+<table class="table">
+<thead><tr><th>Outflow category</th><th>Balance</th><th>Weighted outflow</th></tr></thead>
+<tbody>
+<tr><td>Retail and small business deposits</td><td>7,900.00</td><td>530.00</td></tr>
+<tr><td>Unsecured wholesale funding</td><td>5,100.00</td><td>2,715.00</td></tr>
+<tr><td>Secured funding</td><td>900.00</td><td>172.50</td></tr>
+<tr><td>Derivatives, undrawn facilities and other additional requirements</td><td>2,520.00</td><td>615.00</td></tr>
+<tr><td>Other contractual obligations</td><td>400.00</td><td>400.00</td></tr>
+<tr><td>Contingent funding obligations</td><td>1,000.00</td><td>30.00</td></tr>
+<tr><td><strong>Total outflows</strong></td><td></td><td><strong>4,462.50</strong></td></tr>
+</tbody></table>
+<div class="calc">
+<div><span>Total cash inflows, after their own factors</span><span>1,052.50</span></div>
+<div><span>Inflow cap: 75% of 4,462.50</span><span>3,346.88, so the cap does not bind</span></div>
+<div><span>Net cash outflows</span><span>4,462.50 - 1,052.50 = 3,410.00</span></div>
+<div><span>LCR: 5,387.50 / 3,410.00</span><span>158.0%</span></div>
+</div>
+<p>158.0% against a 100% minimum. If you follow those lines with a calculator and get a different answer, the difference is almost always one of the two mistakes below.</p>
+
+<h2>What counts in each level</h2>
+<p><strong>Level 1</strong> takes no haircut: coins and banknotes, central bank reserves including required reserves, and securities issued or guaranteed by a sovereign, central bank, multilateral development bank or public sector entity at 0% risk weight.</p>
+<p><strong>Level 2A</strong> takes a 15% haircut: the same issuers at 20% risk weight, corporate debt rated AA- and above, and covered bonds rated AA- and above.</p>
+<p><strong>Level 2B</strong> takes 25% on qualifying residential mortgage backed securities, and 50% on corporate debt from A+ down to BBB- and on qualifying equities.</p>
+
+<h2>The two mistakes that break the ratio</h2>
+<h3>1. Counting Level 2B at face value</h3>
+<p>350 of RMBS does not become 350 of liquid assets. It becomes 262.50 after the 25% haircut, and then it has to fit inside 15% of HQLA. In our example it fits comfortably. In a bank with a thin Level 1 book it will not, and the cap has to be applied before you divide.</p>
+<p>The cap is circular by construction, because HQLA is the thing the cap is measured against. Solve it in one cell rather than by guessing: if the cap binds, HQLA equals Level 1 plus Level 2A divided by 0.85, and Level 2B is then 15% of that. In Excel, <code>=MIN(L2B_after_haircut, 0.15/0.85*(L1+L2A_after_haircut))</code> gives you the Level 2B you may count, and the same shape works for the 40% Level 2 cap with 0.40/0.60.</p>
+<h3>2. Subtracting inflows in full</h3>
+<p>Inflows are capped at 75% of outflows. Suppose the same bank expected 4,000 of inflows instead of 1,052.50. The naive net outflow would be 462.50 and the LCR would read 1,165%. The correct figure subtracts 3,346.88 and leaves 1,115.63 of net outflow, for an LCR of 483%. Both are comfortable, but only one is the number a supervisor will accept, and in a tighter bank the difference decides whether the ratio passes.</p>
+
+<h2>One more trap, if you report in the Gulf</h2>
+<p>Where no effective deposit insurance scheme applies, stable retail deposits do not earn the insured rate. Banks that copy a European template and leave 5% on those lines understate their own outflows and overstate their ratio. The same applies to small business deposits, which may be treated as retail only up to the stated threshold.</p>
+
+<h2>Doing it in Excel</h2>
+<p>Three sheets are enough: inputs, calculation, checks. Keep every balance and every factor in its own row so a reviewer can follow one line from balance to result, and put the caps in named cells rather than inside formulas. Then add the checks that must fail when something is wrong: no negative balances, liquid assets inside the Level 2 and 2B caps every month, and on-balance-sheet funding not exceeding total assets. A green check that cannot turn red is worse than no check at all.</p>
+<div class="note" style="margin-top:22px"><strong>Start with the free calculator.</strong> It is the file these figures come from: twelve monthly reporting dates, the Basel III lines as adopted in the SAMA and CBUAE rulebooks, the haircuts and caps applied, three integrity checks and four status flags, in Arabic and English, with no email required. <a href="en-lcr-calculator.html">Download the free LCR calculator</a>.</div>
+<div class="note" style="margin-top:14px"><strong>When you need more than twelve months.</strong> The paid LCR model runs sixty monthly periods with three selectable scenario sets, an assumption register and a change log: <a href="https://flevy.com/browse/marketplace/liquidity-coverage-ratio-model-for-bank-treasuries-14723" target="_blank" rel="noopener">LCR model, $149 on Flevy</a>. With the NSFR model, the repricing ladder, the funding plan and the ALCO page it is <a href="https://flevy.com/browse/marketplace/bank-liquidity-and-alm-pack-with-lcr-nsfr-and-alco-14725" target="_blank" rel="noopener">the full pack, $299</a>. Licence on both: 20 users inside one institution, internal use, no redistribution.</div>
+
+</article></div></section>
+<footer><div class="wrap"><div><strong>Cashvera</strong><br><span style="font-size:14px">An independent project: treasury and cash flow tools in Arabic and English</span></div><div style="font-size:14px">cashvera.templates@gmail.com</div></div></footer>
+</body></html>
